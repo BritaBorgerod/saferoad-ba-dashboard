@@ -1,0 +1,3253 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BA Infrastructure — Financial Review | YTD May 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+  :root {
+    /* ── Saferoad Official Brand Palette ── */
+    --asphalt:    #212427;   /* Asphalt Gray — primary dark */
+    --asphalt-dk: #191B1E;   /* Deeper Asphalt */
+    --forest:     #34513F;   /* Forest Green — positive */
+    --forest-lt:  #4A7358;   /* Lighter Forest Green */
+    --park-green: #3CB86E;   /* Park Green — Level 2 brand colour (actuals) */
+    --ember:      #FD8E60;   /* Ember Orange — unfavourable / alert */
+    --ember-lt:   #FEB08A;   /* Lighter Ember Orange */
+    --safety-y:   #E0FF00;   /* Safety Yellow — accent / highlight */
+    --urban-blue: #ABC4FF;   /* Urban Blue — neutral / budget line */
+    --warm-white: #FEFEF4;   /* Warm White — card background */
+    --sand-beige: #F4F4E1;   /* Sand Beige — page background */
+    --sand-dk:    #E8E8D0;   /* Darker Sand for borders */
+
+    /* Aliases used in component styles */
+    --navy:       #212427;
+    --navy-dark:  #191B1E;
+    --green:      #34513F;
+    --green-light:#4A7358;
+    --red:        #FD8E60;   /* Ember Orange replaces red everywhere */
+    --red-light:  #FEB08A;
+    --amber:      #8A7A30;   /* Dark yellow-green for warning text on light bg */
+    --amber-light:#B8A840;
+    --bg:         #F4F4E1;
+    --card:       #FEFEF4;
+    --border:     #E0E0CA;
+    --text:       #212427;
+    --muted:      #6B6B55;
+    --divider:    #DEDED0;
+    --chart1:     #212427;
+    --chart2:     #34513F;
+    --chart3:     #ABC4FF;
+    --chart4:     #FD8E60;
+    --chart5:     #8A9B50;
+    --positive-bg:#E8F0EA;   /* Forest Green tint */
+    --negative-bg:#FEF0E8;   /* Ember Orange tint */
+    --neutral-bg: #EEF0FF;   /* Urban Blue tint */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: var(--asphalt-dk);
+    color: var(--warm-white);
+    padding: 24px 40px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 3px solid var(--safety-y);
+  }
+  .page-header .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-badge {
+    background: var(--safety-y);
+    color: var(--asphalt);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .page-header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+  .page-header .subtitle { font-size: 13px; opacity: .75; margin-top: 2px; }
+  .page-header .meta { text-align: right; font-size: 12px; opacity: .7; }
+  .page-header .meta strong { display: block; font-size: 14px; opacity: 1; }
+
+  /* ── NAV BAR ── */
+  .nav-bar {
+    background: var(--asphalt);
+    padding: 10px 40px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(254,254,244,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 5px;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-link:hover { background: rgba(255,255,255,0.08); color: var(--warm-white); }
+  .nav-link.active {
+    background: var(--safety-y);
+    color: var(--asphalt);
+    border-color: var(--safety-y);
+    font-weight: 700;
+  }
+  .nav-sep { color: rgba(255,255,255,0.25); font-size: 13px; }
+
+  /* ── WRAPPER ── */
+  .wrapper { max-width: 1380px; margin: 0 auto; padding: 28px 32px 60px; }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 36px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--asphalt);
+  }
+  .section-header .sec-num {
+    background: var(--asphalt);
+    color: var(--safety-y);
+    font-size: 11px;
+    font-weight: 700;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 16px; font-weight: 700; color: var(--asphalt); }
+  .section-header .sec-note { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+  /* ── GRID ── */
+  .grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .col-2  { grid-column: span 2; }
+  .col-3  { grid-column: span 3; }
+  .col-4  { grid-column: span 4; }
+  .col-5  { grid-column: span 5; }
+  .col-6  { grid-column: span 6; }
+  .col-7  { grid-column: span 7; }
+  .col-8  { grid-column: span 8; }
+  .col-12 { grid-column: span 12; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  /* ── KPI CARDS ── */
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+    border-top: 3px solid var(--asphalt);
+  }
+  .kpi-card.green  { border-top-color: var(--forest); }
+  .kpi-card.red    { border-top-color: var(--ember); }
+  .kpi-card.amber  { border-top-color: var(--ember); }
+  .kpi-label { font-size: 11px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .kpi-value { font-size: 28px; font-weight: 800; color: var(--asphalt); letter-spacing: -1px; line-height: 1.1; }
+  .kpi-unit  { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 2px; }
+  .kpi-badges { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 20px;
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  .badge.pos { background: var(--positive-bg); color: var(--forest); }
+  .badge.neg { background: var(--negative-bg); color: #C05820; }   /* Ember dark for readability */
+  .badge.neu { background: var(--neutral-bg);  color: #3B4FAA; }
+  .badge.warn{ background: #F9FFCC; color: #6B6B30; }              /* Safety Yellow tint */
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ── CO-KPI (matches Company Analysis card style) ── */
+  .co-period-lbl { font-size:10px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .co-kpi-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:4px; }
+  .co-kpi { background:var(--card); border:1px solid var(--border); border-top:3px solid var(--asphalt); border-radius:8px; padding:12px 14px; box-shadow:0 1px 4px rgba(0,0,0,.05); }
+  .co-kpi-lbl { font-size:10px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--muted); margin-bottom:4px; }
+  .co-kpi-val { font-size:24px; font-weight:800; color:var(--asphalt); letter-spacing:-0.5px; line-height:1.1; }
+  .co-kpi-unit { font-size:12px; font-weight:600; color:var(--muted); margin-left:2px; }
+  .co-kpi-badges { display:flex; gap:5px; margin-top:8px; flex-wrap:wrap; }
+  .co-kpi-sub { font-size:11px; color:var(--muted); margin-top:4px; }
+  .badge-pos { display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--positive-bg);color:var(--forest); }
+  .badge-neg { display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--negative-bg);color:#C05820; }
+  .badge-neu { display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--neutral-bg);color:#4050A0; }
+  @media(max-width:900px){ .co-kpi-grid { grid-template-columns:repeat(2,1fr); } }
+
+  /* ── CHARTS ── */
+  .chart-wrap { position: relative; width: 100%; }
+
+  /* ── TABLES ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .data-table th {
+    background: var(--asphalt);
+    color: var(--warm-white);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    padding: 9px 12px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .data-table th:first-child { text-align: left; }
+  .data-table td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--divider);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .data-table td:first-child { text-align: left; font-weight: 500; }
+  .data-table tr:hover td { background: #F8FAFB; }
+  .var-dd-row { cursor: pointer; }
+  .var-dd-row:hover td { background: rgba(60,184,110,0.05) !important; }
+  #var-drilldown-modal { display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(33,36,39,0.78);z-index:9999;overflow-y:auto;backdrop-filter:blur(3px); }
+  .data-table tr.subtotal td { background: #F0F3F6; font-weight: 600; }
+  .data-table tr.total td   { background: var(--asphalt-dk); color: var(--warm-white); font-weight: 700; }
+  .data-table tr.total td .neg-cell, .data-table tr.total td .pos-cell { color: inherit; }
+  .data-table tr.section-header-row td { background: #E8E8D8; font-weight: 700; font-size: 11px; letter-spacing: .5px; text-transform: uppercase; color: var(--asphalt); }
+  .pos-cell { color: var(--forest);  font-weight: 600; }
+  .neg-cell { color: #C05820;        font-weight: 600; }   /* Ember Orange dark */
+  .warn-cell{ color: #6B6B30;        font-weight: 600; }   /* Safety Yellow dark */
+  .var-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .var-pill.pos { background: var(--positive-bg); color: var(--forest); }
+  .var-pill.neg { background: var(--negative-bg); color: #C05820; }
+  .var-pill.warn{ background: #F9FFCC; color: #6B6B30; }
+
+  /* ── INSIGHT BOX ── */
+  .insight-list { list-style: none; }
+  .insight-list li {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--divider);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .insight-list li:last-child { border-bottom: none; }
+  .insight-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .insight-dot.neg { background: var(--ember); }
+  .insight-dot.pos { background: var(--forest); }
+  .insight-dot.warn{ background: #B8A020; }
+  .insight-dot.neu { background: var(--asphalt); }
+
+  /* ── PERIOD TOGGLE ── */
+  .period-toggle { display: flex; gap: 4px; margin-left: auto; }
+  .period-btn {
+    font-size: 11px; font-weight: 700; letter-spacing: .5px;
+    padding: 4px 14px; border-radius: 20px;
+    border: 1.5px solid var(--asphalt); background: transparent;
+    color: var(--asphalt); cursor: pointer; transition: all .15s;
+  }
+  .period-btn.active { background: var(--asphalt); color: var(--safety-y); }
+  .period-btn:hover:not(.active) { background: var(--sand-dk); }
+  body.view-ytd   .month-only { display: none !important; }
+  body.view-month .ytd-only   { display: none !important; }
+
+  /* ── EXEC SUMMARY BOX ── */
+  .exec-summary-wrap { margin-top: 14px; }
+  .exec-summary-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 10px;
+  }
+  .exec-summary-label .edit-hint {
+    font-weight: 400; font-style: italic; letter-spacing: 0; text-transform: none;
+    font-size: 10.5px; opacity: .65;
+  }
+  .exec-summary {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 4px solid var(--safety-y); border-radius: 8px;
+    padding: 16px 20px; font-size: 13px; line-height: 1.75;
+    color: var(--asphalt); outline: none; min-height: 60px;
+  }
+  .exec-summary:focus {
+    border-left-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(52,81,63,.1);
+  }
+
+  /* ── COMMENTARY ── */
+  .commentary-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    min-height: 100px;
+  }
+  .commentary-box[contenteditable="true"] {
+    outline: 2px dashed var(--navy);
+    background: #FAFCFF;
+  }
+  .commentary-box[contenteditable="true"]:focus {
+    outline: 2px solid var(--green);
+    box-shadow: 0 0 0 4px rgba(26,107,69,.1);
+  }
+  .editable-hint {
+    font-size: 11px; color: var(--muted);
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .editable-hint::before { content: '✏️'; }
+
+  /* ── WATERFALL ── */
+  .wf-row {
+    display: flex;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--divider);
+    gap: 8px;
+    font-size: 13px;
+  }
+  .wf-label { width: 200px; flex-shrink: 0; }
+  .wf-bar-wrap { flex: 1; position: relative; height: 22px; }
+  .wf-bar {
+    position: absolute;
+    height: 100%;
+    border-radius: 3px;
+    display: flex; align-items: center;
+    padding: 0 6px;
+    font-size: 11px; font-weight: 600; color: #fff;
+    white-space: nowrap;
+  }
+  .wf-total { width: 80px; text-align: right; font-weight: 600; }
+
+  /* ── TRAFFIC LIGHTS ── */
+  .tl-grid { display: flex; flex-direction: column; }
+  .tl-row {
+    display: grid;
+    grid-template-columns: 22px 140px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--divider);
+  }
+  .tl-row:last-child { border-bottom: none; }
+  .tl-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .tl-dot.green { background: var(--forest); box-shadow: 0 0 0 3px rgba(52,81,63,.18); }
+  .tl-dot.amber { background: #C4900A;       box-shadow: 0 0 0 3px rgba(196,144,10,.18); }
+  .tl-dot.red   { background: var(--ember);  box-shadow: 0 0 0 3px rgba(253,142,96,.20); }
+  .tl-label {
+    font-size: 12px; font-weight: 700; color: var(--asphalt);
+    letter-spacing: .3px; line-height: 1.55;
+  }
+  .tl-comment {
+    font-size: 13px; color: var(--text); line-height: 1.65;
+    outline: none; min-height: 20px;
+    border-bottom: 1px dashed transparent;
+    transition: border-color .15s;
+    cursor: text;
+  }
+  .tl-comment:hover { border-bottom-color: var(--border); }
+  .tl-comment:focus { border-bottom-color: var(--forest); }
+
+  /* ── COMPANY ANALYSIS STYLE COMPONENTS ── */
+  .chart-card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--divider);
+  }
+  .chart-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    gap: 4px;
+  }
+  .chart-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    flex: 1;
+  }
+  .chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .legend-swatch {
+    width: 14px;
+    height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .legend-swatch-sq {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+  }
+  .badge-pos {
+    display: inline-block;
+    background: rgba(60,184,110,0.15);
+    color: #2A6640;
+    border: 1px solid rgba(60,184,110,0.4);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .badge-neg {
+    display: inline-block;
+    background: rgba(253,142,96,0.15);
+    color: #C05820;
+    border: 1px solid rgba(253,142,96,0.4);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .badge-neu {
+    display: inline-block;
+    background: rgba(104,120,208,0.12);
+    color: #4A5A9E;
+    border: 1px solid rgba(104,120,208,0.35);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; }
+    .page-header { background: var(--navy-dark) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card, .kpi-card { box-shadow: none; border: 1px solid #ccc; }
+    .section { page-break-inside: avoid; }
+  }
+
+  @media (max-width: 1100px) {
+    .col-2,.col-3,.col-4,.col-5,.col-6,.col-7,.col-8 { grid-column: span 12; }
+  }
+
+  /* ── Q&A ASSISTANT ── */
+  .qa-pill {
+    padding: 5px 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--asphalt);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .qa-pill:hover { background: var(--asphalt); color: var(--warm-white); border-color: var(--asphalt); }
+  .qa-msg { display: flex; }
+  .qa-user-msg { justify-content: flex-end; }
+  .qa-bot-msg  { justify-content: flex-start; }
+  .qa-bubble {
+    max-width: 80%;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-line;
+  }
+  .qa-user-bubble { background: var(--asphalt); color: var(--warm-white); border-bottom-right-radius: 4px; }
+  .qa-bot-bubble  { background: var(--positive-bg); color: var(--text); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+  #qa-input:focus { border-color: var(--forest); box-shadow: 0 0 0 2px rgba(52,81,63,.15); }
+  .qa-period-btn { padding:5px 14px; background:var(--card); border:1px solid var(--border); border-radius:6px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer; font-family:inherit; transition:all .15s; }
+  .qa-period-btn:hover { border-color:var(--asphalt); color:var(--asphalt); }
+  .qa-period-active { background:var(--asphalt) !important; color:var(--warm-white) !important; border-color:var(--asphalt) !important; }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══════════════════════════════════════════════════════════════ -->
+<header class="page-header">
+  <div class="brand">
+    <div>
+      <span class="brand-badge">Saferoad Group</span>
+      <h1>BA Infrastructure — Financial Review</h1>
+      <p class="subtitle">Consolidated performance report | All figures in NOK millions</p>
+    </div>
+  </div>
+  <div class="meta">
+    <strong>YTD May 2026 (5 months)</strong>
+    Report generated: June 2026<br>
+    Currency: NOK | Denomination: Millions
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <a href="BA_Infrastructure_Financial_Review.html" class="nav-link active">&#8592; Overview</a>
+  <span class="nav-sep">|</span>
+  <a href="company-analysis.html" class="nav-link">Company Analysis &#8594;</a>
+  <span class="nav-sep">|</span>
+  <a href="#qa-section" class="nav-link" onclick="document.getElementById('qa-section').scrollIntoView({behavior:'smooth'});return false;">&#128172; Q&amp;A</a>
+</nav>
+
+<div class="wrapper">
+
+<!-- ══ SECTION 1 — EXECUTIVE SUMMARY ══════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="sec-num">1</div>
+    <h2>Executive Summary</h2>
+    <span class="sec-note">vs Budget &amp; Prior Year | NOK millions</span>
+  </div>
+
+  <!-- Month row -->
+  <div class="co-period-lbl">Month — May 2026</div>
+  <div class="co-kpi-grid">
+
+    <div class="co-kpi" style="border-top-color:var(--ember)">
+      <div class="co-kpi-lbl">Revenue</div>
+      <div class="co-kpi-val">141.7<span class="co-kpi-unit">Mm</span></div>
+      <div class="co-kpi-badges">
+        <span class="badge badge-neg">▼ 5.6 vs BU</span>
+        <span class="badge badge-pos">▲ 8.4 vs LY</span>
+      </div>
+      <div class="co-kpi-sub">BU: 147.3 | LY: 133.3</div>
+    </div>
+
+    <div class="co-kpi" style="border-top-color:var(--ember)">
+      <div class="co-kpi-lbl">EBITDA excl. IFRS 16</div>
+      <div class="co-kpi-val">22.0<span class="co-kpi-unit">Mm</span></div>
+      <div class="co-kpi-badges">
+        <span class="badge badge-neg">▼ 5.1 vs BU</span>
+        <span class="badge badge-neg">▼ 0.9 vs LY</span>
+      </div>
+      <div class="co-kpi-sub">BU: 27.1 | LY: 22.9</div>
+    </div>
+
+    <div class="co-kpi" style="border-top-color:var(--asphalt)">
+      <div class="co-kpi-lbl">EBITDA excl. IFRS 16 Margin</div>
+      <div class="co-kpi-val">15.5<span class="co-kpi-unit">%</span></div>
+      <div class="co-kpi-badges"><span class="badge badge-neu">BU: 18.4%</span></div>
+      <div class="co-kpi-sub">CM1 margin: 51.5% | LY: 17.2%</div>
+    </div>
+
+    <div class="co-kpi" style="border-top-color:var(--ember)">
+      <div class="co-kpi-lbl">Op. Cash Flow</div>
+      <div class="co-kpi-val" style="font-size:20px;">–9.3<span class="co-kpi-unit">Mm</span></div>
+      <div class="co-kpi-badges">
+        <span class="badge badge-neg">▼ 21.5 vs BU</span>
+        <span class="badge badge-neg">▼ 44.5 vs LY</span>
+      </div>
+      <div class="co-kpi-sub">BU: +12.2 | LY: +35.2</div>
+    </div>
+
+    <div class="co-kpi" style="border-top-color:var(--ember)">
+      <div class="co-kpi-lbl">ROIC <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:9px;">(Illustrative)</span></div>
+      <div class="co-kpi-val">11.8<span class="co-kpi-unit">%</span></div>
+      <div class="co-kpi-badges">
+        <span class="badge badge-neg">▼ 4.7 pp vs BU</span>
+        <span class="badge badge-neg">▼ 1.6 pp vs LY</span>
+      </div>
+      <div class="co-kpi-sub">BU: 16.5% | LY: 13.4%</div>
+    </div>
+
+  </div>
+
+  <!-- YTD row -->
+  <div class="co-period-lbl" style="margin-top:12px;">YTD — Jan–May 2026</div>
+  <div class="co-kpi-grid">
+
+    <div class="co-kpi" style="border-top-color:var(--ember)">
+      <div class="co-kpi-lbl">Revenue</div>
+      <div class="co-kpi-val">575.5<span class="co-kpi-unit">Mm</span></div>
+      <div class="co-kpi-badges">
+        <span class="badge badge-neg">▼ 41.7 vs BU</span>
+        <span class="badge badge-neg">▼ 12.9 vs LY</span>
+      </div>
+      <div class="co-kpi-sub">BU: 617.2 | LY: 588.4</div>
+    </div>
+
+    <div class="co-kpi" style="border-top-color:var(--ember)">
+      <div class="co-kpi-lbl">EBITDA excl. IFRS 16</div>
+      <div class="co-kpi-val">58.1<span class="co-kpi-unit">Mm</span></div>
+      <div class="co-kpi-badges">
+        <span class="badge badge-neg">▼ 28.9 vs BU</span>
+        <span class="badge badge-neg">▼ 16.5 vs LY</span>
+      </div>
+      <div class="co-kpi-sub">BU: 87.0 | LY: 74.6</div>
+    </div>
+
+    <div class="co-kpi" style="border-top-color:var(--asphalt)">
+      <div class="co-kpi-lbl">EBITDA excl. IFRS 16 Margin</div>
+      <div class="co-kpi-val">10.1<span class="co-kpi-unit">%</span></div>
+      <div class="co-kpi-badges"><span class="badge badge-neu">BU: 14.1%</span></div>
+      <div class="co-kpi-sub">CM1 margin: 56.2% | LY: 12.7%</div>
+    </div>
+
+    <div class="co-kpi" style="border-top-color:var(--forest)">
+      <div class="co-kpi-lbl">Op. Cash Flow</div>
+      <div class="co-kpi-val" style="font-size:20px;">–67.1<span class="co-kpi-unit">Mm</span></div>
+      <div class="co-kpi-badges">
+        <span class="badge badge-pos">▲ 49.2 vs BU</span>
+        <span class="badge badge-neg">▼ 91.7 vs LY</span>
+      </div>
+      <div class="co-kpi-sub">BU: –116.3 | LY: +24.6</div>
+    </div>
+
+    <div class="co-kpi" style="border-top-color:var(--ember)">
+      <div class="co-kpi-lbl">ROIC LTM Ann. <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:9px;">(Illustrative)</span></div>
+      <div class="co-kpi-val">11.8<span class="co-kpi-unit">%</span></div>
+      <div class="co-kpi-badges">
+        <span class="badge badge-neg">▼ 4.7 pp vs BU</span>
+        <span class="badge badge-neg">▼ 1.6 pp vs LY</span>
+      </div>
+      <div class="co-kpi-sub">BU: 16.5% | LY: 13.4%</div>
+    </div>
+
+  </div>
+
+  <!-- H1 / ROIC / FY Budget row -->
+  <div class="co-period-lbl" style="margin-top:12px;">H1 2026 Tracking &amp; Key Returns</div>
+  <div class="co-kpi-grid" style="grid-template-columns:repeat(4,1fr);">
+
+    <div class="co-kpi" style="border-top-color:var(--ember)">
+      <div class="co-kpi-lbl">H1 Revenue Tracker</div>
+      <div class="co-kpi-val">575.5<span class="co-kpi-unit">Mm</span></div>
+      <div class="co-kpi-badges">
+        <span class="badge badge-neg">▼ 26.2% to H1 BU</span>
+        <span class="badge badge-neu">5/6 months complete</span>
+      </div>
+      <div class="co-kpi-sub">H1 BU: 778.0 | Jun BU remaining: 160.8</div>
+    </div>
+
+    <div class="co-kpi" style="border-top-color:var(--ember)">
+      <div class="co-kpi-lbl">H1 EBITDA excl. IFRS 16 Tracker</div>
+      <div class="co-kpi-val">58.1<span class="co-kpi-unit">Mm</span></div>
+      <div class="co-kpi-badges">
+        <span class="badge badge-neg">▼ 52.4% to H1 BU</span>
+        <span class="badge badge-neu">Need Jun: 64.0 (BU: 35.1)</span>
+      </div>
+      <div class="co-kpi-sub">H1 BU: 122.1 | At BU Jun: 93.2 (gap –29.0)</div>
+    </div>
+
+    <div class="co-kpi" style="border-top-color:var(--ember)">
+      <div class="co-kpi-lbl">ROIC LTM Ann. <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:9px;">(Illustrative)</span></div>
+      <div class="co-kpi-val">11.8<span class="co-kpi-unit">%</span></div>
+      <div class="co-kpi-badges">
+        <span class="badge badge-neg">▼ 4.7 pp vs BU</span>
+        <span class="badge badge-neg">▼ 1.6 pp vs LY</span>
+      </div>
+      <div class="co-kpi-sub">BU: 16.5% | LY: 13.4%</div>
+    </div>
+
+    <div class="co-kpi" style="border-top-color:var(--asphalt)">
+      <div class="co-kpi-lbl">FY 2026 EBITDA excl. IFRS 16 Budget</div>
+      <div class="co-kpi-val">270.0<span class="co-kpi-unit">Mm</span></div>
+      <div class="co-kpi-badges">
+        <span class="badge badge-neu">YTD attainment: 21.5%</span>
+        <span class="badge badge-neu">5/12 months elapsed</span>
+      </div>
+      <div class="co-kpi-sub">FY Revenue BU: 1,585.7 | FY25A EBITDA: 215.7</div>
+    </div>
+
+  </div>
+
+  <!-- ── KEY SIGNALS / TRAFFIC LIGHTS ── -->
+  <div class="grid-12" style="margin-top:16px;">
+
+    <!-- LEFT: Key Observations -->
+    <div class="col-6">
+      <div class="card" style="height:100%;">
+        <div class="card-title" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+          <span>Key Observations</span>
+          <span style="display:flex; gap:14px; align-items:center; font-weight:400; letter-spacing:0; text-transform:none; font-size:11px; color:var(--muted);">
+            <span style="display:flex;align-items:center;gap:5px;"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ember);"></span>Negative</span>
+            <span style="display:flex;align-items:center;gap:5px;"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#B8A020;"></span>Watch</span>
+            <span style="display:flex;align-items:center;gap:5px;"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--forest);"></span>Positive</span>
+            <span style="font-style:italic;opacity:.65;">— auto-generated</span>
+          </span>
+        </div>
+        <ul class="insight-list" id="insightList" style="max-height:340px; overflow-y:auto; margin:0; padding:0;"></ul>
+      </div>
+    </div>
+
+    <!-- RIGHT: Business Unit Performance -->
+    <div class="col-6">
+      <div class="card" style="height:100%;">
+        <div class="card-title" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+          <span>Business Units — EBITDA Performance vs Budget</span>
+          <span style="display:flex; gap:14px; align-items:center; font-weight:400; letter-spacing:0; text-transform:none; font-size:11px; color:var(--muted);">
+            <span style="display:flex;align-items:center;gap:5px;"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--forest);"></span>Above BU</span>
+            <span style="display:flex;align-items:center;gap:5px;"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#C4900A;"></span>Monitor</span>
+            <span style="display:flex;align-items:center;gap:5px;"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ember);"></span>Below BU</span>
+            <span style="font-style:italic;opacity:.65;">— click to edit</span>
+          </span>
+        </div>
+        <div class="tl-grid">
+          <div class="tl-row">
+            <div class="tl-dot green"></div>
+            <div class="tl-label">PMF Group<span style="font-weight:400; color:var(--muted); margin-left:6px; font-size:11px;">+8% vs BU</span></div>
+            <div class="tl-comment" contenteditable="true" spellcheck="false">Standout performer YTD with EBITDA of NOK 20.3M vs budget NOK 18.8M (+8%). Revenue of NOK 118.8M is also above budget. Sustaining this momentum through H2 is essential to partially offset underperformance elsewhere in the BA.</div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-dot green"></div>
+            <div class="tl-label">Saferoad Smekab<span style="font-weight:400; color:var(--muted); margin-left:6px; font-size:11px;">+55% vs BU</span></div>
+            <div class="tl-comment" contenteditable="true" spellcheck="false">Strong overperformance with YTD EBITDA of NOK 4.8M vs budget NOK 3.1M (+55%). Revenue tracking broadly on plan. A meaningful positive contribution relative to its size within the portfolio.</div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-dot amber"></div>
+            <div class="tl-label">Masts<span style="font-weight:400; color:var(--muted); margin-left:6px; font-size:11px;">–23% vs BU</span></div>
+            <div class="tl-comment" contenteditable="true" spellcheck="false">EBITDA of NOK 23.4M is 23% below budget (BU: NOK 30.5M). Revenue of NOK 127.3M is slightly below plan. Recent months show improving momentum — performance requires close monitoring to confirm the positive trend holds into H2.</div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-dot red"></div>
+            <div class="tl-label">Lightpoles<span style="font-weight:400; color:var(--muted); margin-left:6px; font-size:11px;">–39% vs BU</span></div>
+            <div class="tl-comment" contenteditable="true" spellcheck="false">Primary volume miss for the BA with revenue of NOK 171.2M — NOK 32.3M (–15.9%) below budget. EBITDA of NOK 22.8M is 39% below budget (NOK 37.3M). Project timing delays and order intake shortfall are key drivers requiring urgent remediation.</div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-dot red"></div>
+            <div class="tl-label">Vik Ørsta AS<span style="font-weight:400; color:var(--muted); margin-left:6px; font-size:11px;">significantly below BU</span></div>
+            <div class="tl-comment" contenteditable="true" spellcheck="false">Largest earnings drag in the BA with YTD EBITDA of –NOK 13.2M vs budget –NOK 2.7M, an adverse variance of –NOK 10.5M. Revenue is also below plan. Structural actions on cost base and project margin recovery are required to restore performance.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Budget vs Actual Variance Table (moved from Section 4) -->
+  <div class="grid-12" style="margin-top:16px;">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-title">Budget vs Actual — Variance Table &nbsp;|&nbsp; Month (May 2026) &amp; YTD (Jan–May 2026) &nbsp;|&nbsp; NOK millions &nbsp;|&nbsp; <span style="color:var(--forest);font-weight:700;">Green = favourable</span>, <span style="color:#C05820;font-weight:700;">Orange = unfavourable</span> &nbsp;<span style="font-weight:400;font-size:10px;color:var(--muted);">↗ click row to drill down</span></div>
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="varianceTable">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width:210px; text-align:left; vertical-align:bottom;">Metric</th>
+                <th colspan="4" style="text-align:center; background:#2D3236; border-right:2px solid rgba(255,255,255,.15);">Month — May 2026</th>
+                <th colspan="4" style="text-align:center; background:#212427; border-right:2px solid rgba(255,255,255,.15);">YTD — Jan–May 2026</th>
+                <th colspan="2" style="text-align:center; background:#2D3236;">Context</th>
+              </tr>
+              <tr>
+                <th style="background:#2D3236;">Act</th>
+                <th style="background:#2D3236;">Budget</th>
+                <th style="background:#2D3236;">Abs. Var</th>
+                <th style="background:#2D3236; border-right:2px solid rgba(255,255,255,.15);">Var %</th>
+                <th>Act</th>
+                <th>Budget</th>
+                <th>Abs. Var</th>
+                <th style="border-right:2px solid rgba(255,255,255,.15);">Var %</th>
+                <th style="background:#2D3236;">FY 2025 Act</th>
+                <th style="background:#2D3236;">LY YTD</th>
+              </tr>
+            </thead>
+            <tbody id="varianceTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Executive Summary box -->
+  <div class="exec-summary-wrap">
+    <div class="exec-summary-label">
+      Auto-Generated Executive Summary
+      <span class="edit-hint">— click to edit</span>
+    </div>
+    <div class="exec-summary" contenteditable="true" id="execSummary">BA Infrastructure YTD May 2026 revenue of NOK 575.5M fell –6.7% short of budget (–NOK 41.7M) and –2.2% below the prior year period (LY: NOK 588.4M). May alone delivered NOK 141.7M, up +6.3% on prior year but –3.8% below the monthly budget of NOK 147.3M, suggesting sequential improvement in execution.
+
+EBITDA of NOK 58.1M materially missed the budget of NOK 87.0M (–33.2%, –NOK 28.9M) and the prior year of NOK 74.6M (–22.1%), compressing the YTD EBITDA margin to 10.1% versus 14.1% budgeted and 12.7% in 2025. The May margin of 15.5% (BU: 18.4%) reflects improving but still below-plan profitability. CM1 margin of 56.2% is a bright spot, running +140 bps ahead of budget — the shortfall is driven by cost absorption and SGA overspend (–NOK 1.4M vs budget).
+
+Operating cash flow of –NOK 67.1M, while NOK 49.2M better than budget, represents a NOK 91.7M deterioration versus the prior year (LY: +NOK 24.6M). Operating working capital consumed NOK 109.9M YTD versus only NOK 45.9M in the prior year period, with receivables (–NOK 64.9M) and inventories (–NOK 55.6M) the primary drivers. Receivables management and inventory discipline are critical priorities for the remainder of H1 2026.</div>
+  </div>
+
+</section>
+
+<!-- ══ SECTION 2 — HEALTH, SAFETY & ENVIRONMENT ════════════════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="sec-num">2</div>
+    <h2>Health, Safety &amp; Environment</h2>
+    <span class="sec-note">YTD May 2026 | BA Infrastructure consolidated | Illustrative</span>
+  </div>
+
+  <div class="grid-12">
+
+    <div class="chart-card col-3">
+      <div class="chart-header">
+        <div class="chart-title">Lost Time Injuries (LTI)</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; padding:8px 0;">
+        <div style="font-size:48px; font-weight:800; color:#C05820; line-height:1;">4</div>
+        <div style="font-size:12px; color:var(--muted);">incidents YTD<br><span style="color:var(--forest); font-weight:600;">Target: 0</span></div>
+      </div>
+      <div class="chart-wrap" style="height:130px;">
+        <canvas id="BA-lti-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card col-3">
+      <div class="chart-header">
+        <div class="chart-title">Sick Leave Rate</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; padding:8px 0;">
+        <div style="font-size:42px; font-weight:800; color:#C05820; line-height:1;">4.8<span style="font-size:20px;">%</span></div>
+        <div style="font-size:12px; color:var(--muted);">YTD avg<br><span style="color:#6878D0;">Budget: 4.5%</span></div>
+      </div>
+      <div class="chart-wrap" style="height:130px;">
+        <canvas id="BA-sl-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card col-3">
+      <div class="chart-header">
+        <div class="chart-title">Hours Worked by Company</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; padding:8px 0;">
+        <div style="font-size:36px; font-weight:800; color:var(--forest); line-height:1;">128k</div>
+        <div style="font-size:12px; color:var(--muted);">total YTD<br>5 companies</div>
+      </div>
+      <div class="chart-wrap" style="height:130px;">
+        <canvas id="BA-hw-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card col-3">
+      <div class="chart-header">
+        <div class="chart-title">Safety Status Summary</div>
+      </div>
+      <div style="padding:8px 0; font-size:12px; line-height:1.6;">
+        <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--divider);">
+          <span style="color:var(--muted);">LTI Count YTD</span>
+          <span style="color:#C05820; font-weight:700;">4 <span style="font-weight:400;">(target: 0)</span></span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--divider);">
+          <span style="color:var(--muted);">Sick Leave %</span>
+          <span style="color:#C05820; font-weight:700;">4.8% <span style="font-weight:400;">(BU: 4.5%)</span></span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--divider);">
+          <span style="color:var(--muted);">Hours Worked</span>
+          <span style="color:var(--forest); font-weight:700;">128,000</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--divider);">
+          <span style="color:var(--muted);">LTIFR</span>
+          <span style="color:#C05820; font-weight:700;">3.1 <span style="font-weight:400;">per M hrs</span></span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:6px 0;">
+          <span style="color:var(--muted);">Near Miss Reports</span>
+          <span style="color:var(--forest); font-weight:700;">22</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SECTION 3 — ORDER BOOK ════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="sec-num">3</div>
+    <h2>Order Book</h2>
+    <span class="sec-note">YTD May 2026 | NOK millions</span>
+  </div>
+
+  <div class="grid-12">
+
+    <div class="chart-card col-3">
+      <div class="chart-header">
+        <div class="chart-title">Order Stock (May 2026)</div>
+      </div>
+      <div style="padding:10px 0;">
+        <div style="font-size:40px; font-weight:800; color:var(--forest); line-height:1.1;">833</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">NOK millions</div>
+        <div style="margin-top:14px; font-size:12px;">
+          <div style="display:flex; justify-content:space-between; padding:6px 0; border-top:1px solid var(--divider);">
+            <span style="color:var(--muted);">vs Budget</span>
+            <span class="badge-neu">In line</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:6px 0; border-top:1px solid var(--divider);">
+            <span style="color:var(--muted);">Book-to-Bill</span>
+            <span style="font-weight:700; color:var(--forest);">1.05×</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:6px 0; border-top:1px solid var(--divider);">
+            <span style="color:var(--muted);">Coverage (months)</span>
+            <span style="font-weight:700;">5.9×</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card col-3">
+      <div class="chart-header">
+        <div class="chart-title">Order Intake YTD (May 2026)</div>
+      </div>
+      <div style="padding:10px 0;">
+        <div style="font-size:40px; font-weight:800; color:var(--forest); line-height:1.1;">607</div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">NOK millions</div>
+        <div style="margin-top:14px; font-size:12px;">
+          <div style="display:flex; justify-content:space-between; padding:6px 0; border-top:1px solid var(--divider);">
+            <span style="color:var(--muted);">vs Budget (621)</span>
+            <span class="badge-neg">–2.2%</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:6px 0; border-top:1px solid var(--divider);">
+            <span style="color:var(--muted);">vs Revenue YTD</span>
+            <span style="font-weight:700; color:var(--forest);">+5.5%</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:6px 0; border-top:1px solid var(--divider);">
+            <span style="color:var(--muted);">Monthly avg</span>
+            <span style="font-weight:700;">NOK 121M</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card col-6">
+      <div class="chart-header">
+        <div class="chart-title">Revenue vs Order Intake &amp; Order Stock — Monthly</div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(33,36,39,0.15);"></span>Revenue</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(60,184,110,0.75);"></span>Intake</span>
+          <span class="legend-item"><span class="legend-swatch-sq" style="background:#6878D0;"></span>Stock</span>
+        </div>
+      </div>
+      <div class="chart-wrap" style="height:220px;">
+        <canvas id="BA-order-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card col-12">
+      <div class="chart-header">
+        <div class="chart-title">Order Intake by Company — YTD May 2026 vs Budget (NOK millions)</div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(60,184,110,0.80);"></span>Actual YTD</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(104,120,208,0.55);"></span>Budget YTD</span>
+        </div>
+      </div>
+      <div class="chart-wrap" style="height:200px;">
+        <canvas id="BA-order-bridge-chart"></canvas>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SECTION 4 — REVENUE & EBITDA TRENDS ══════════════════════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="sec-num">4</div>
+    <h2>Revenue &amp; EBITDA Trends</h2>
+    <span class="sec-note">Monthly vs Budget &amp; Prior Year | NOK millions | 5 months actual</span>
+  </div>
+
+  <div class="grid-12" style="gap:12px;">
+
+    <div class="chart-card col-3">
+      <div class="chart-header">
+        <div class="chart-title">Revenue</div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(33,36,39,0.14);"></span>LY</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#3CB86E;"></span>Act</span>
+          <span class="legend-item"><span class="legend-swatch-sq" style="background:#6878D0;"></span>BU</span>
+        </div>
+      </div>
+      <div class="chart-wrap" style="height:200px;">
+        <canvas id="BA-rev-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card col-3">
+      <div class="chart-header">
+        <div class="chart-title">EBITDA</div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(33,36,39,0.14);"></span>LY</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#3CB86E;"></span>Act</span>
+          <span class="legend-item"><span class="legend-swatch-sq" style="background:#6878D0;"></span>BU</span>
+        </div>
+      </div>
+      <div class="chart-wrap" style="height:200px;">
+        <canvas id="BA-ebitda-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card col-3">
+      <div class="chart-header">
+        <div class="chart-title">EBITDA Margin %</div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(33,36,39,0.14);"></span>LY</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#3CB86E;"></span>Act</span>
+          <span class="legend-item"><span class="legend-swatch-sq" style="background:#6878D0;"></span>BU</span>
+        </div>
+      </div>
+      <div class="chart-wrap" style="height:200px;">
+        <canvas id="BA-cm3-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card col-3">
+      <div class="chart-header">
+        <div class="chart-title">SGA / OpEx</div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(33,36,39,0.14);"></span>LY</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#3CB86E;"></span>Act</span>
+          <span class="legend-item"><span class="legend-swatch-sq" style="background:#6878D0;"></span>BU</span>
+        </div>
+      </div>
+      <div class="chart-wrap" style="height:200px;">
+        <canvas id="BA-opex-chart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="grid-12" style="margin-top:12px; gap:12px;">
+
+    <div class="chart-card col-6">
+      <div class="chart-header">
+        <div class="chart-title">LTM Revenue — Rolling 12 Months (NOK millions)</div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(33,36,39,0.20);"></span>H2 2025 est.</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(60,184,110,0.75);"></span>2026 Actual</span>
+        </div>
+      </div>
+      <div class="chart-wrap" style="height:200px;">
+        <canvas id="BA-ltm-rev-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card col-6">
+      <div class="chart-header">
+        <div class="chart-title">LTM EBITDA — Rolling 12 Months (NOK millions)</div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(33,36,39,0.20);"></span>H2 2025 est.</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(60,184,110,0.75);"></span>2026 Actual</span>
+        </div>
+      </div>
+      <div class="chart-wrap" style="height:200px;">
+        <canvas id="BA-ltm-ebitda-chart"></canvas>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══ SECTION 5 — OPERATING CASH FLOW ═══════════════════════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="sec-num">5</div>
+    <h2>Operating Cash Flow Summary</h2>
+    <span class="sec-note">YTD May 2026 | NOK millions</span>
+  </div>
+
+  <div class="grid-12">
+    <div class="card col-7">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>OCF Component</th>
+            <th>YTD May26 Act</th>
+            <th>YTD May26 Budget</th>
+            <th>Abs. Var</th>
+            <th>YTD May25 Act</th>
+            <th>YoY Change</th>
+          </tr>
+        </thead>
+        <tbody id="ocfTableBody"></tbody>
+      </table>
+    </div>
+    <div class="card col-5">
+      <div class="card-title">OCF Waterfall — YTD May 2026 (NOK millions)</div>
+      <div class="chart-wrap" style="height:260px;">
+        <canvas id="chartOcfWaterfall"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION 6 — OPERATING WORKING CAPITAL ══════════════════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="sec-num">6</div>
+    <h2>Operating Working Capital</h2>
+    <span class="sec-note">YTD May 2026 | NOK millions</span>
+  </div>
+
+  <div class="grid-12">
+
+    <!-- OPWC KPI Summary -->
+    <div class="chart-card col-3">
+      <div class="chart-header">
+        <div class="chart-title">OPWC Summary (NOK M)</div>
+      </div>
+      <div style="padding:8px 0;">
+        <div style="font-size:38px; font-weight:800; color:#C05820; line-height:1.1;">283</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">May 2026 &nbsp;|&nbsp; <span style="color:#6878D0;">BU: 256</span> &nbsp;|&nbsp; LY: 237</div>
+        <div style="margin-top:12px; font-size:12px;">
+          <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--divider);">
+            <span style="color:var(--muted);">Trade Receivables</span>
+            <span style="font-weight:700; color:#C05820;">186</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--divider);">
+            <span style="color:var(--muted);">Inventories</span>
+            <span style="font-weight:700; color:#C05820;">111</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--divider);">
+            <span style="color:var(--muted);">Trade Payables</span>
+            <span style="font-weight:700; color:var(--forest);">(14)</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:6px 0; font-weight:700;">
+            <span>Net OPWC</span>
+            <span style="color:#C05820;">283</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPWC Monthly Trend -->
+    <div class="chart-card col-5">
+      <div class="chart-header">
+        <div class="chart-title">OPWC Monthly Trend (NOK millions)</div>
+        <div class="chart-legend">
+          <span class="legend-item"><span class="legend-swatch" style="background:rgba(33,36,39,0.14);"></span>LY</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#3CB86E;"></span>Actual</span>
+          <span class="legend-item"><span class="legend-swatch-sq" style="background:#6878D0;"></span>Budget</span>
+        </div>
+      </div>
+      <div class="chart-wrap" style="height:240px;">
+        <canvas id="BA-opwc-chart"></canvas>
+      </div>
+    </div>
+
+    <!-- Receivables Quality -->
+    <div class="chart-card col-4">
+      <div class="chart-header">
+        <div class="chart-title">Receivables Quality</div>
+      </div>
+      <div style="font-size:12px; padding:4px 0 8px;">
+        <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--divider);">
+          <span style="color:var(--muted);">Total Receivables</span>
+          <span style="font-weight:700;">NOK 186M</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--divider);">
+          <span style="color:var(--muted);">DSO (Days)</span>
+          <span style="font-weight:700; color:#C05820;">39.4 days</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--divider);">
+          <span style="color:var(--muted);">LY DSO</span>
+          <span style="font-weight:700;">35.8 days</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--divider);">
+          <span style="color:var(--muted);">Overdue Amount</span>
+          <span style="font-weight:700; color:#C05820;">NOK 30M</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:5px 0;">
+          <span style="color:var(--muted);">Overdue %</span>
+          <span style="font-weight:700; color:#C05820;">16.1%</span>
+        </div>
+      </div>
+      <div class="chart-wrap" style="height:110px; margin-top:4px;">
+        <canvas id="BA-overdue-chart"></canvas>
+      </div>
+    </div>
+
+    <div class="card col-12">
+      <div class="card-title">Working Capital Commentary</div>
+      <div class="commentary-box" contenteditable="true">Operating working capital consumed NOK 109.9M of cash YTD May 2026, a deterioration of NOK 64.0M versus the comparable period (LY: –NOK 45.9M). Trade receivables increased by NOK 47.6M, driven by revenue activity in Q1/Q2 and elongated collection cycles. Inventories rose by NOK 18.4M, reflecting project build-up ahead of H2 delivery. Trade payables contracted by NOK 43.9M, reducing the natural funding offset. Against budget (–NOK 186.9M), actual OWC movement is NOK 77.0M favourable. Receivables collection discipline and inventory drawdown are critical priorities to restore positive free cash flow in H2 2026.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SECTION 7 — RETURN ON INVESTED CAPITAL ════════════════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="sec-num">7</div>
+    <h2>Return on Invested Capital (ROIC)</h2>
+    <span class="sec-note">Annualised EBITDA basis | LTM rolling trend</span>
+  </div>
+
+  <div class="grid-12">
+
+    <div class="card col-4">
+      <div class="card-title">ROIC Summary</div>
+      <table class="data-table">
+        <thead>
+          <tr><th>Measure</th><th>Value</th><th>vs BU</th><th>vs LY</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;">YTD 2026 (ann.)</td>
+            <td style="font-weight:700; color:var(--ember);">11.8%</td>
+            <td><span class="var-pill neg">–4.7pp</span></td>
+            <td><span class="var-pill neg">–1.6pp</span></td>
+          </tr>
+          <tr>
+            <td>FY 2026 Budget</td>
+            <td style="color:#6878D0; font-weight:600;">16.5%</td>
+            <td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>FY 2025 Actual</td>
+            <td>13.4%</td>
+            <td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>LTM basis (May 26)</td>
+            <td style="color:var(--park-green); font-weight:600;">12.4%</td>
+            <td><span class="var-pill neg">–4.1pp</span></td>
+            <td><span class="var-pill neg">–1.0pp</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card col-8">
+      <div class="card-title">LTM ROIC Trend &amp; Reference Levels (%)</div>
+      <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">
+        LTM ROIC uses rolling 12-month EBITDA &nbsp;|&nbsp; Invested Capital base: ~NOK 1,609M (derived from FY 2025)
+      </div>
+      <div class="chart-wrap" style="height:250px;">
+        <canvas id="chartRoic"></canvas>
+      </div>
+    </div>
+
+    <div class="card col-12">
+      <div class="card-title">ROIC Commentary</div>
+      <div class="commentary-box" contenteditable="true">ROIC on an annualised YTD basis stands at 11.8% (May 2026), representing a 4.7 percentage point shortfall versus the FY 2026 budget of 16.5% and a 1.6pp decline year-on-year (FY 2025: 13.4%). On an LTM (rolling 12-month) basis, ROIC has declined from 13.3% in January 2026 to 12.4% in May 2026, reflecting the progressive erosion of the prior-year earnings base. The deterioration is primarily driven by the EBITDA shortfall — YTD EBITDA of NOK 58.1M annualises to approximately NOK 139M versus a budget of NOK 270M. Recovery to the 16.5% budget level requires a material improvement in H2 profitability, particularly in the Lightpoles and Infrastructure segments.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SECTION 8 — OUTLOOK / FORWARD-LOOKING COMMENTARY ═════════════════ -->
+<section class="section">
+  <div class="section-header">
+    <div class="sec-num">8</div>
+    <h2>Outlook &amp; Forward-Looking Commentary</h2>
+    <span class="sec-note">Editable — click to update</span>
+  </div>
+
+  <div class="grid-12">
+    <div class="col-12">
+      <div class="editable-hint">Click the text boxes below to edit the commentary directly</div>
+    </div>
+
+    <div class="col-6">
+      <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:6px; text-transform:uppercase; letter-spacing:.5px;">Full-Year 2026 Outlook</div>
+      <div class="commentary-box" contenteditable="true" id="outlookFY">
+        Based on YTD May 2026 performance, full-year 2026 revenue is tracking at approximately NOK 1,381M, representing a gap of c. NOK 205M (–12.9%) versus the FY budget of NOK 1,585.7M. EBITDA run-rate of NOK 139M implies a shortfall of NOK 131M (–48.5%) relative to the FY budget of NOK 270M. A recovery in H2 execution is required across all segments to close this gap, with particular focus on Lightpoles and the Infrastructure segments (Vik Ørsta, Smekab). PMF Group remains the standout performer with strong above-budget delivery.
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div style="font-size:12px; font-weight:700; color:var(--navy); margin-bottom:6px; text-transform:uppercase; letter-spacing:.5px;">Key Priorities &amp; Actions</div>
+      <div class="commentary-box" contenteditable="true" id="outlookActions">
+        1. Revenue recovery plan: Lightpoles segment must address the –15.9% revenue gap versus budget (NOK –32.3M). Accelerated project execution and customer order pull-forward should be prioritised for Q3 2026.
+
+2. Vik Ørsta EBITDA improvement: Negative YTD EBITDA of NOK –13.2M is the single largest drag on Group performance. Management action required on cost structure and project margin realisation.
+
+3. Working capital management: Operating working capital consumed NOK 109.9M YTD versus NOK 45.9M in the comparable period. Receivables management and inventory reduction are critical to restoring positive OCF.
+
+4. PMF Group: Leverage strong above-budget trajectory (+21.1% revenue) to maximise H2 contribution. Ensure capacity to sustain growth without margin dilution.
+
+5. SGA cost review: SGA increased 7.7% YoY (NOK –97.7M vs –90.7M) while revenue declined. Structural overhead review warranted.
+      </div>
+    </div>
+  </div>
+
+  <!-- Forward-Looking Charts -->
+  <div class="grid-12" style="margin-top:24px;">
+
+    <div class="card col-6">
+      <div class="card-title">Full-Year Revenue 2026 — Actuals, H2 Budget &amp; Run-Rate Forecast (NOK millions)</div>
+      <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">
+        Implied FY at run-rate: <strong style="color:var(--ember);">NOK 1,381M</strong> &nbsp;|&nbsp;
+        FY Budget: <strong style="color:var(--urban-blue);">NOK 1,586M</strong> &nbsp;|&nbsp;
+        FY 2025 Actual: <strong>NOK 1,487M</strong>
+      </div>
+      <div class="chart-wrap" style="height:270px;">
+        <canvas id="chartFYRevenue"></canvas>
+      </div>
+    </div>
+
+    <div class="card col-6">
+      <div class="card-title">Full-Year EBITDA 2026 — Actuals, H2 Budget &amp; Run-Rate Forecast (NOK millions)</div>
+      <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">
+        Implied FY at run-rate: <strong style="color:var(--ember);">NOK 139M</strong> &nbsp;|&nbsp;
+        FY Budget: <strong style="color:var(--forest);">NOK 270M</strong> &nbsp;|&nbsp;
+        FY 2025 Actual: <strong>NOK 216M</strong>
+      </div>
+      <div class="chart-wrap" style="height:270px;">
+        <canvas id="chartFYEbitda"></canvas>
+      </div>
+    </div>
+
+    <div class="card col-12">
+      <div class="card-title">FY 2026 Year-End Scenarios — Revenue &amp; EBITDA | Budget vs Current Run-Rate vs FY 2025 Actual</div>
+      <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">Revenue on left axis &nbsp;|&nbsp; EBITDA on right axis &nbsp;|&nbsp; Run-rate extrapolates YTD May 2026 average (Rev: NOK 115.1M/month, EBITDA: NOK 11.6M/month)</div>
+      <div class="chart-wrap" style="height:230px;">
+        <canvas id="chartFYScenarios"></canvas>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ Q&A ASSISTANT ═══════════════════════════════════════════════════════ -->
+<section class="section" id="qa-section" style="margin-top:48px;">
+  <div class="section-header">
+    <div class="sec-num" style="background:var(--forest);">&#128172;</div>
+    <h2>Data Q&amp;A Assistant</h2>
+    <span class="sec-note">Ask questions about BA Infrastructure financial data — YTD May 2026</span>
+  </div>
+
+  <div class="grid-12">
+    <div class="col-12">
+      <div class="card" style="padding:0; overflow:hidden;">
+
+        <!-- Suggested questions -->
+        <div style="padding:16px 20px; border-bottom:1px solid var(--divider); background:var(--bg);">
+          <div style="font-size:11px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--muted); margin-bottom:10px;">Suggested questions</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="qa-pill" onclick="qaAsk('What was the YTD revenue?')">Revenue YTD</button>
+            <button class="qa-pill" onclick="qaAsk('How is EBITDA performing?')">EBITDA &amp; margin</button>
+            <button class="qa-pill" onclick="qaAsk('Show me the cash flow')">Cash flow</button>
+            <button class="qa-pill" onclick="qaAsk('What is the order backlog?')">Order book</button>
+            <button class="qa-pill" onclick="qaAsk('Show HSE performance')">HSE &amp; safety</button>
+            <button class="qa-pill" onclick="qaAsk('Show segment breakdown')">Segments</button>
+            <button class="qa-pill" onclick="qaAsk('What drove the EBITDA variance?')">EBITDA bridge</button>
+            <button class="qa-pill" onclick="qaAsk('Show working capital')">Working capital</button>
+            <button class="qa-pill" onclick="qaAsk('What was the May revenue?')">May revenue</button>
+            <button class="qa-pill" onclick="qaAsk('Give me a summary of results')">Summary</button>
+          </div>
+        </div>
+
+        <!-- Period selector -->
+        <div style="padding:12px 20px; border-bottom:1px solid var(--divider); background:var(--card); display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+          <span style="font-size:11px; font-weight:700; letter-spacing:.8px; text-transform:uppercase; color:var(--muted); white-space:nowrap;">Period</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button id="qa-p-month"   class="qa-period-btn"            onclick="qaSetPeriod('month')">Month (May)</button>
+            <button id="qa-p-ytd"     class="qa-period-btn qa-period-active" onclick="qaSetPeriod('ytd')">YTD (Jan–May)</button>
+            <button id="qa-p-ltm"     class="qa-period-btn"            onclick="qaSetPeriod('ltm')">LTM (12m)</button>
+            <button id="qa-p-fy2025"  class="qa-period-btn"            onclick="qaSetPeriod('fy2025')">FY 2025</button>
+            <button id="qa-p-fy2024"  class="qa-period-btn"            onclick="qaSetPeriod('fy2024')">FY 2024</button>
+          </div>
+          <span id="qa-period-label" style="font-size:12px; color:var(--muted); margin-left:auto; font-style:italic;">YTD Jan–May 2026</span>
+        </div>
+
+        <!-- Chat history -->
+        <div id="qa-history" style="min-height:300px; max-height:500px; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:14px;">
+          <div class="qa-msg qa-bot-msg">
+            <div class="qa-bubble qa-bot-bubble">Hello! I can answer questions about BA Infrastructure's financial performance.
+
+Select a <strong>period</strong> above (Month, YTD, LTM, FY 2025, FY 2024), then ask about <strong>revenue</strong>, <strong>EBITDA</strong>, <strong>cash flow</strong>, <strong>HSE</strong>, <strong>order book</strong>, or <strong>segments</strong>. Type <em>help</em> to see all topics.</div>
+          </div>
+        </div>
+
+        <!-- Input row -->
+        <div style="padding:14px 20px; border-top:1px solid var(--divider); display:flex; gap:10px; background:var(--card);">
+          <input id="qa-input" type="text" placeholder='Ask a question, e.g. "What was the revenue in May?"'
+            style="flex:1; padding:10px 14px; border:1px solid var(--border); border-radius:6px; font-size:13px; font-family:inherit; background:var(--bg); color:var(--text); outline:none; transition:border-color .15s, box-shadow .15s;"
+            onkeydown="if(event.key==='Enter')qaSubmit()">
+          <button onclick="qaSubmit()"
+            style="padding:10px 22px; background:var(--asphalt); color:var(--warm-white); border:none; border-radius:6px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; transition:background .15s;"
+            onmouseover="this.style.background='var(--forest)'" onmouseout="this.style.background='var(--asphalt)'">
+            Ask &#9654;
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /wrapper -->
+
+<!-- ══════════════════════ JAVASCRIPT / CHARTS ═══════════════════════════ -->
+<script>
+Chart.register(ChartDataLabels);
+
+// ── DATA ─────────────────────────────────────────────────────────────────
+const MONTHS  = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONTHS12 = MONTHS;
+
+const REV = {
+  m2025:  [87.5,99.0,128.0,140.6,133.3,134.4,66.4,121.3,195.5,168.4,121.0,91.4],
+  m2026a: [89.4,99.8,112.4,132.2,141.7,null,null,null,null,null,null,null],
+  m2026bu:[90.5,106.2,133.7,139.5,147.3,160.8,79.9,136.4,178.9,166.8,152.8,93.0],
+};
+
+const EBITDA = {
+  m2025:  [1.3,7.5,18.8,24.2,22.9,24.1,3.9,20.3,46.0,35.6,21.5,-10.3],
+  m2026a: [0.2,5.8,12.1,17.9,22.0,null,null,null,null,null,null,null],
+  m2026bu:[6.0,9.8,22.4,21.8,27.1,35.0,7.9,25.6,43.3,37.1,31.5,2.5],
+};
+
+const SEGMENTS = {
+  labels: ['Lightpoles','Masts','Saferoad Smekab','Vik Ørsta AS','PMF Group'],
+  rev_act:  [171.2,127.3,78.8,83.6,118.8],
+  rev_ly:   [186.0,143.6,75.2,94.8,89.7],
+  rev_bu:   [203.5,136.5,82.2,96.9,98.1],
+  ebitda_act: [22.8,23.4,4.8,-13.2,20.3],
+  ebitda_ly:  [36.4,30.6,5.0,-7.4,10.0],
+  ebitda_bu:  [37.3,30.5,3.1,-4.4,20.4],
+};
+
+// Monthly (May 2026) segment data — extracted from source Excel
+const SEGMENTS_M = {
+  labels: ['Lightpoles','Masts','Saferoad Smekab','Vik Ørsta AS','PMF Group'],
+  rev_act:  [42.1, 31.2, 22.2, 17.6, 29.9],
+  rev_ly:   [46.4, 30.0, 17.3, 21.9, 18.4],
+  rev_bu:   [51.7, 29.8, 21.8, 21.3, 22.7],
+  ebitda_act: [8.1,  7.6,  4.1, -4.1,  6.4],
+  ebitda_ly:  [12.4, 7.2,  2.1, -3.0,  4.1],
+  ebitda_bu:  [13.2, 7.4,  3.3, -2.3,  5.6],
+};
+
+const EBITDA_BRIDGE = {
+  ytd: [
+    { label: 'EBITDA LY (May25)', value: 74.6, type: 'base' },
+    { label: '▲ CM1 improvement', value: 13.2, type: 'pos' },
+    { label: '▼ Revenue decline',  value: -9.3, type: 'neg' },
+    { label: '▼ SGA increase',     value: -7.0, type: 'neg' },
+    { label: '▼ Other / mix',      value: -13.4, type: 'neg' },
+    { label: 'EBITDA Act (May26)', value: 58.1, type: 'total' },
+  ],
+  month: [
+    { label: 'EBITDA LY (May25)', value: 22.9, type: 'base' },
+    { label: '▲ Revenue growth',   value:  4.4, type: 'pos' },
+    { label: '▼ CM1 compression',  value: -2.0, type: 'neg' },
+    { label: '▼ SGA increase',     value: -0.5, type: 'neg' },
+    { label: '▼ Other / mix',      value: -2.8, type: 'neg' },
+    { label: 'EBITDA Act (May26)', value: 22.0, type: 'total' },
+  ],
+};
+
+const KPI = {
+  rev:   {act:575.5,bu:617.2,ly:588.4,fy24:1488.7,fy25:1486.8,fybu:1585.7},
+  cm1:   {act:323.3,bu:338.3,ly:310.1,fy25:776.6},
+  ebitda:{act:58.1, bu:87.0, ly:74.6, fy25:215.7, fybu:270.0},
+  sga:   {act:-97.7,bu:-96.3,ly:-90.7,fy25:-209.0},
+  cm2:   {act:237.1,bu:258.0,ly:238.4,fy25:594.3},
+  ocf:   {act:-67.1,bu:-116.3,ly:24.6,fy25:218.6},
+  capex: {act:-15.3,bu:-16.4,ly:-4.2,fy25:-30.2},
+  owc:   {act:-109.9,bu:-186.9,ly:-45.9,fy25:33.1},
+};
+
+const OWC_DATA = {
+  compLabels:   ['Trade Receivables','Inventories','Trade Payables','Net OWC Change'],
+  compAct:      [-47.6,-18.4,-43.9,-109.9],
+  periodLabels: ['FY 2025 Act','YTD May25 LY','YTD May26 Act','FY26 Budget'],
+  periodValues: [33.1,-45.9,-109.9,-186.9],
+};
+
+const MONTHS5 = ['Jan','Feb','Mar','Apr','May'];
+
+const SGA = {
+  m2025:   [-17.2,-18.1,-18.8,-18.3,-18.3,-20.1,-10.5,-17.9,-21.6,-20.7,-18.6,-8.9],
+  m2026a:  [-18.2,-19.1,-20.3,-19.8,-20.3,null,null,null,null,null,null,null],
+  m2026bu: [-18.5,-19.2,-19.8,-19.4,-19.4,-21.0,-10.5,-18.3,-22.0,-21.0,-19.8,-8.1],
+};
+
+const BA_HSE = {
+  ltiMonthly:  [0, 1, 2, 1, 0],
+  slMonthly:   [4.2, 4.9, 5.1, 4.8, 5.0],
+  slBUMonthly: [4.3, 4.4, 4.6, 4.5, 4.5],
+  hwValues:    [35000, 28000, 18000, 22000, 25000],
+};
+
+const BA_ORDER = {
+  intake:   [96, 106, 118, 139, 148],
+  stock:    [695, 728, 765, 802, 833],
+  coLabels: ['Lightpoles','Masts','Smekab','Vik Ørsta','PMF Group'],
+  coYtdAct: [178, 134, 84, 87, 124],
+  coYtdBU:  [170, 141, 84, 108, 117],
+};
+
+const BA_OPWC = {
+  opwcAct: [213, 232, 250, 265, 283],
+  opwcBU:  [200, 213, 226, 244, 256],
+  opwcLY:  [179, 194, 211, 223, 237],
+  overdue: [17, 19, 22, 25, 30],
+  // Component stock levels (NOK millions) — Actual
+  arAct:       [138, 145, 152, 159, 168],
+  invAct:      [62,  65,  67,  69,  72],
+  unbilledAct: [68,  74,  81,  86,  91],
+  apAct:       [55,  52,  50,  49,  48],
+  // Budget
+  arBU:        [125, 133, 140, 150, 158],
+  invBU:       [58,  61,  64,  67,  70],
+  unbilledBU:  [69,  74,  80,  89,  93],
+  apBU:        [52,  55,  58,  62,  65],
+  // Last Year
+  arLY:        [112, 121, 130, 138, 148],
+  invLY:       [50,  54,  58,  61,  64],
+  unbilledLY:  [65,  69,  76,  79,  83],
+  apLY:        [48,  50,  53,  55,  58],
+};
+
+const COGS_DETAIL = {
+  // Monthly COGS sub-components Jan-May 2026 (negative = cost)
+  matAct:    [-14.1, -15.3, -16.8, -18.1, -24.0],
+  dlabAct:   [-12.1, -13.1, -14.4, -15.5, -20.6],
+  subconAct: [-10.1, -10.9, -12.0, -12.9, -17.2],
+  otherAct:  [-3.9,  -4.3,  -4.8,  -5.2,  -6.9],
+  matBU:     [-14.1, -16.4, -20.8, -22.1, -24.3],
+  dlabBU:    [-12.1, -14.0, -17.8, -18.9, -20.8],
+  subconBU:  [-10.1, -11.7, -14.9, -15.8, -17.3],
+  otherBU:   [-3.9,  -4.7,  -5.9,  -6.2,  -6.9],
+  matLY:     [-14.9, -16.5, -20.8, -23.3, -21.9],
+  dlabLY:    [-12.8, -14.2, -17.8, -19.9, -18.8],
+  subconLY:  [-10.7, -11.8, -14.8, -16.6, -15.6],
+  otherLY:   [-4.2,  -4.7,  -5.9,  -6.8,  -6.3],
+};
+
+const IL_DETAIL = {
+  // Indirect Labour sub-components Jan-May 2026 (negative = cost)
+  pmAct:    [-6.4, -6.9, -7.2, -7.1, -6.9],
+  itechAct: [-4.8, -5.2, -5.4, -5.3, -5.2],
+  adminAct: [-3.2, -3.4, -3.6, -3.6, -3.4],
+  ovhdAct:  [-1.5, -1.7, -1.9, -1.8, -1.8],
+  pmBU:     [-6.1, -6.4, -6.4, -6.6, -6.6],
+  itechBU:  [-4.6, -4.8, -4.8, -5.0, -5.0],
+  adminBU:  [-3.1, -3.2, -3.2, -3.2, -3.2],
+  ovhdBU:   [-1.5, -1.6, -1.7, -1.6, -1.7],
+  pmLY:     [-5.1, -5.7, -5.9, -6.1, -5.8],
+  itechLY:  [-3.8, -4.3, -4.5, -4.6, -4.4],
+  adminLY:  [-2.6, -2.8, -2.9, -3.1, -2.9],
+  ovhdLY:   [-1.3, -1.4, -1.5, -1.5, -1.5],
+};
+
+// ── COLOURS — Saferoad Official Palette ────────────────────────────────
+const C = {
+  navy:   '#212427',              // Asphalt Gray — primary
+  navyA:  'rgba(33,36,39,0.14)', // Asphalt tint (prior year bars)
+  green:  '#34513F',              // Forest Green — positive
+  greenA: 'rgba(52,81,63,0.12)', // Forest Green tint
+  amber:  '#ABC4FF',              // Urban Blue — budget line
+  red:    '#FD8E60',              // Ember Orange — unfavourable (NO red!)
+  blue:   '#ABC4FF',              // Urban Blue
+  purple: '#7080B8',              // supporting
+  gray:   '#8A8A7A',
+};
+
+const SEG_COLORS = ['#212427','#34513F','#ABC4FF','#FD8E60','#8A9B50'];
+
+// ── HELPER ──────────────────────────────────────────────────────────────
+function fmt(v, dec=1) {
+  if (v === null || v === undefined) return '—';
+  return v.toLocaleString('en-GB', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+}
+function pct(v, dec=1) {
+  if (!isFinite(v)) return '—';
+  return (v >= 0 ? '+' : '') + v.toFixed(dec) + '%';
+}
+function varClass(v, higherIsBetter=true) {
+  if (Math.abs(v) < 0.5) return '';
+  return (higherIsBetter ? v > 0 : v < 0) ? 'pos-cell' : 'neg-cell';
+}
+function pill(v, higherIsBetter=true) {
+  const pctV = v * 100;
+  const cls = Math.abs(pctV) > 5 ? ((higherIsBetter ? v > 0 : v < 0) ? 'pos' : 'neg') : 'warn';
+  return `<span class="var-pill ${cls}">${pct(pctV)}</span>`;
+}
+
+// ── [Charts 1-5 and EBITDA Bridge removed — elements no longer in HTML] ──
+
+(function() { /* placeholder — do not remove */ })();
+
+// ── [placeholder end] ──
+
+/* chart1 removed */
+
+/* chart2 removed */
+
+// ── CHART 3-5 — Segment charts removed ──────────────────────────────────
+let chartSegBar = null, chartSegEbitda = null;
+(function() {
+  const ctx = null; if (!ctx) return;
+  chartSegBar = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: SEGMENTS.labels,
+      datasets: [
+        { label: '2025 LY', data: SEGMENTS.rev_ly, backgroundColor: C.navyA, borderColor: C.navy, borderWidth: 1.5, borderRadius: 3 },
+        { label: '2026 Actual', data: SEGMENTS.rev_act, backgroundColor: 'rgba(60,184,110,0.88)', borderColor: '#3CB86E', borderWidth: 1, borderRadius: 3 },
+        { label: '2026 Budget', data: SEGMENTS.rev_bu, backgroundColor: 'transparent', borderColor: '#6878D0', borderWidth: 2, borderRadius: 3, type: 'bar' },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 12 } },
+        datalabels: {
+          display: true,
+          anchor: 'end', align: 'top',
+          formatter: v => fmt(v,0),
+          font: { size: 10, weight: '600' },
+          color: c => c.datasetIndex === 1 ? '#3A5FAA' : C.gray,
+        },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: NOK ${fmt(c.parsed.y)}M` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: {
+          title: { display: true, text: 'NOK million', font: { size: 11 } },
+          grid: { color: '#EAECEF' },
+          ticks: { font: { size: 11 }, callback: v => fmt(v,0) }
+        }
+      }
+    }
+  });
+})();
+
+// ── CHART 4 — EBITDA Trend ──────────────────────────────────────────────
+(function() {
+  const ctx = null; if (!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: MONTHS12,
+      datasets: [
+        {
+          type: 'bar', label: '2025 Actual',
+          data: EBITDA.m2025,
+          backgroundColor: d => d.parsed.y < 0 ? 'rgba(253,142,96,0.25)' : C.navyA,
+          borderColor: d => d.parsed.y < 0 ? C.red : C.navy,
+          borderWidth: 1.5, borderRadius: 3,
+        },
+        {
+          type: 'line', label: '2026 Actual',
+          data: EBITDA.m2026a,
+          borderColor: '#3CB86E', backgroundColor: 'transparent',
+          borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#3CB86E',
+          tension: 0.3, spanGaps: false,
+        },
+        {
+          type: 'line', label: '2026 Budget',
+          data: EBITDA.m2026bu,
+          borderColor: '#6878D0', backgroundColor: 'transparent',
+          borderWidth: 2, borderDash: [6,3], pointRadius: 3, pointBackgroundColor: '#6878D0',
+          tension: 0.3,
+        },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 12 } },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: NOK ${fmt(c.parsed.y)}M` } },
+        datalabels: { display: false },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: {
+          title: { display: true, text: 'NOK million', font: { size: 11 } },
+          grid: { color: '#EAECEF' },
+          ticks: { font: { size: 11 }, callback: v => fmt(v,0) }
+        }
+      }
+    }
+  });
+})();
+
+// ── CHART 5 — Segment EBITDA Bar ─────────────────────────────────────────
+(function() {
+  const ctx = null; if (!ctx) return;
+  chartSegEbitda = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: SEGMENTS.labels,
+      datasets: [
+        { label: '2025 LY', data: SEGMENTS.ebitda_ly, backgroundColor: C.navyA, borderColor: C.navy, borderWidth: 1.5, borderRadius: 3 },
+        { label: '2026 Actual', data: SEGMENTS.ebitda_act,
+          backgroundColor: SEGMENTS.ebitda_act.map(v => v < 0 ? 'rgba(253,142,96,0.85)' : 'rgba(60,184,110,0.85)'),
+          borderRadius: 3 },
+        { label: '2026 Budget', data: SEGMENTS.ebitda_bu,
+          backgroundColor: 'transparent', borderColor: '#6878D0', borderWidth: 2, borderRadius: 3 },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 12 } },
+        datalabels: {
+          display: true, anchor: 'end', align: ctx => ctx.dataset.data[ctx.dataIndex] < 0 ? 'bottom' : 'top',
+          formatter: v => fmt(v,1), font: { size: 10, weight: '600' },
+          color: c => c.datasetIndex === 1 ? (SEGMENTS.ebitda_act[c.dataIndex] < 0 ? C.red : C.navy) : C.gray,
+        },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: NOK ${fmt(c.parsed.y)}M` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: {
+          title: { display: true, text: 'NOK million', font: { size: 11 } },
+          grid: { color: '#EAECEF' },
+          ticks: { font: { size: 11 }, callback: v => fmt(v,0) }
+        }
+      }
+    }
+  });
+})();
+
+// ── EBITDA BRIDGE (HTML) ─────────────────────────────────────────────────
+function renderBridge(container, items) {
+  const MAX_BAR = 160;
+
+  const maxAbs = Math.max(...items.map(i => Math.abs(i.value)));
+  let html = '';
+  items.forEach(item => {
+    const w = Math.abs(item.value) / maxAbs * MAX_BAR;
+    const color = item.type === 'base' ? C.navy : item.type === 'total' ? C.green : item.value > 0 ? C.green : C.red;
+    const offset = item.type === 'neg' ? `left:${MAX_BAR/2}px; width:${w}px;` :
+                   item.type === 'pos' ? `left:${MAX_BAR/2}px; width:${w}px;` :
+                   `left:0; width:${w * 1.3}px;`;
+    const align = item.value >= 0 ? 'left:' + (MAX_BAR/2 + w + 4) + 'px;' : 'right:' + (MAX_BAR/2 - w + 4) + 'px;';
+
+    html += `<div class="wf-row">
+      <div class="wf-label" style="font-size:12px; font-weight:${item.type==='total'||item.type==='base'?700:400}; color:${item.type==='total'?C.green:item.value<0?'#C05820':'inherit'}">${item.label}</div>
+      <div class="wf-bar-wrap" style="position:relative; height:22px; background:#F0F3F6; border-radius:3px; overflow:hidden;">
+        <div class="wf-bar" style="background:${color}; opacity:0.85; ${offset}">&nbsp;</div>
+      </div>
+      <div class="wf-total" style="color:${item.value<0?'#C05820':item.type==='total'?C.green:'inherit'}; font-size:12px;">${item.value>0?'+':''}${fmt(item.value)}</div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+// renderBridge removed — ebitdaBridge element no longer in HTML
+
+// ── OCF WATERFALL CHART ──────────────────────────────────────────────────
+(function() {
+  const ctx = document.getElementById('chartOcfWaterfall').getContext('2d');
+  const labels = ['EBITDA','Capex','Δ Inventories','Δ Receivables','Δ Payables','Other WC','OCF'];
+  const values = [58.1, -15.3, -55.6, -64.9, 26.1, -15.5, -67.1];
+  const colors = values.map((v, i) => i === 0 ? C.navy : i === labels.length-1 ? '#4A7358' : v > 0 ? C.green : C.red);
+
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        data: values,
+        backgroundColor: colors,
+        borderRadius: 4, borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        datalabels: {
+          display: true, anchor: ctx => ctx.dataset.data[ctx.dataIndex] < 0 ? 'start' : 'end',
+          align: ctx => ctx.dataset.data[ctx.dataIndex] < 0 ? 'bottom' : 'top',
+          formatter: v => fmt(v,1), font: { size: 10, weight: '600' },
+          color: c => values[c.dataIndex] < 0 ? C.red : '#fff',
+        },
+        tooltip: { callbacks: { label: c => ` NOK ${fmt(c.parsed.y)}M` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+        y: { grid: { color: '#EAECEF' }, ticks: { font: { size: 10 }, callback: v => fmt(v,0) } }
+      }
+    }
+  });
+})();
+
+// ── VARIANCE TABLE ───────────────────────────────────────────────────────
+(function() {
+  const tbody = document.getElementById('varianceTableBody');
+
+  // m_act / m_bu = monthly (May 2026) figures extracted from source Excel
+  const rows = [
+    { label: 'Revenue',                  fy25: 1486.8, ly: 588.4,  act: 575.5,  bu: 617.2,  m_act: 141.7, m_bu: 147.3, favorable_neg: false, drillKey: 'rev' },
+    { label: 'Cost of Goods Sold',        fy25: null,   ly: -278.4, act: -252.2, bu: -279.0, m_act: -68.7, m_bu: -69.4, favorable_neg: true, note: 'excl. labour', drillKey: 'cogs' },
+    { label: 'Contribution Margin I',     fy25: 776.6,  ly: 310.1,  act: 323.3,  bu: 338.3,  m_act: 73.0,  m_bu: 78.0,  favorable_neg: false, drillKey: 'cm1' },
+    { label: '  CM I Margin %',           ly: '52.7%', act: '56.2%', bu: '54.8%', m_act: '51.5%', m_bu: '52.9%', isMargin: true },
+    { label: 'Indirect Labour & Overhead',fy25: null,   ly: -71.7,  act: -86.3,  bu: -80.3,  m_act: -17.3, m_bu: -16.5, favorable_neg: true, drillKey: 'il' },
+    { label: 'Contribution Margin II',    fy25: 594.3,  ly: 238.4,  act: 237.1,  bu: 258.0,  m_act: 55.7,  m_bu: 61.5,  favorable_neg: false, drillKey: 'static' },
+    { label: '  CM II Margin %',          fy25: '40.0%', ly: '40.5%', act: '41.2%', bu: '41.8%', m_act: '39.3%', m_bu: '41.8%', isMargin: true },
+    { label: 'Profit before SGA',         fy25: 424.7,  ly: 165.3,  act: 155.7,  bu: 183.3,  m_act: 40.7,  m_bu: 46.7,  favorable_neg: false, drillKey: 'static' },
+    { label: 'Total SGA',                 fy25: -209.0, ly: -90.7,  act: -97.7,  bu: -96.3,  m_act: -18.7, m_bu: -19.6, favorable_neg: true, drillKey: 'sga' },
+    { label: 'EBITDA (excl. IFRS 16)',    fy25: 215.7,  ly: 74.6,   act: 58.1,   bu: 87.0,   m_act: 22.0,  m_bu: 27.1,  favorable_neg: false, bold: true, drillKey: 'ebitda' },
+    { label: '  EBITDA Margin %',         ly: '12.7%', act: '10.1%', bu: '14.1%', m_act: '15.5%', m_bu: '18.4%', isMargin: true },
+    { spacer: true, label: '' },
+    { label: 'Capex',                     fy25: -30.2,  ly: -4.2,   act: -15.3,  bu: -16.4,  m_act: -3.2,  m_bu: -5.1,  favorable_neg: true, drillKey: 'static' },
+    { label: 'Operating Working Capital Δ',fy25: 33.1,  ly: -45.9,  act: -109.9, bu: -186.9, m_act: -28.1, m_bu: -9.8,  favorable_neg: true, note: 'positive = WC reduction', drillKey: 'opwc' },
+    { label: 'Operating Cash Flow',        fy25: 218.6, ly: 24.6,   act: -67.1,  bu: -116.3, m_act: -9.3,  m_bu: 12.2,  favorable_neg: false, bold: true, drillKey: 'static' },
+    { label: 'ROIC (annualised)',           fy25: '13.4%', ly: '13.4%', act: '11.8%', bu: '16.5%', m_act: '11.8%', m_bu: '16.5%', isMargin: true, bold: true },
+  ];
+
+  function varCells(act, bu, favorable_neg) {
+    if (act === null || bu === null) return ['—', '—'];
+    const v = act - bu;
+    const favorable = favorable_neg ? v > 0 : v > 0;
+    const cls = Math.abs(v / bu) > 0.05 ? (favorable ? 'pos-cell' : 'neg-cell') : '';
+    const absVar = `<span class="${cls}">${v > 0 ? '+' : ''}${fmt(v)}</span>`;
+    const p = v / Math.abs(bu);
+    const pillCls = Math.abs(p * 100) > 5 ? (favorable ? 'pos' : 'neg') : 'warn';
+    return [absVar, `<span class="var-pill ${pillCls}">${pct(p * 100)}</span>`];
+  }
+
+  let html = '';
+  rows.forEach(r => {
+    if (r.spacer) { html += `<tr class="section-header-row"><td colspan="11">&nbsp;</td></tr>`; return; }
+
+    if (r.isMargin) {
+      const style = r.bold ? 'font-weight:700; background:#EEF1F5;' : 'font-style:italic; color:var(--muted)';
+      const pad   = r.bold ? '' : 'padding-left:28px';
+      let mAbsVar = '', ytdAbsVar = '';
+      if (r.bold && r.m_act && r.m_bu) {
+        const mv = (parseFloat(r.m_act) - parseFloat(r.m_bu)).toFixed(1);
+        mAbsVar = `<span class="${parseFloat(mv) >= 0 ? 'pos-cell' : 'neg-cell'}">${parseFloat(mv) > 0 ? '+' : ''}${mv}pp</span>`;
+      }
+      if (r.bold && r.act && r.bu) {
+        const yv = (parseFloat(r.act) - parseFloat(r.bu)).toFixed(1);
+        ytdAbsVar = `<span class="${parseFloat(yv) >= 0 ? 'pos-cell' : 'neg-cell'}">${parseFloat(yv) > 0 ? '+' : ''}${yv}pp</span>`;
+      }
+      html += `<tr style="${style}">
+        <td style="${pad}">${r.label}</td>
+        <td>${r.m_act || '—'}</td><td>${r.m_bu || '—'}</td><td>${mAbsVar}</td><td></td>
+        <td>${r.act}</td><td>${r.bu}</td><td>${ytdAbsVar}</td><td></td>
+        <td>${r.fy25 || '—'}</td><td>${r.ly}</td>
+      </tr>`;
+      return;
+    }
+
+    const numLY = typeof r.ly === 'number' ? r.ly : null;
+    const numAct = typeof r.act === 'number' ? r.act : null;
+    const numBU = typeof r.bu === 'number' ? r.bu : null;
+    const numMAct = typeof r.m_act === 'number' ? r.m_act : null;
+    const numMBU  = typeof r.m_bu  === 'number' ? r.m_bu  : null;
+
+    const [mAbsVar, mVarPct] = varCells(numMAct, numMBU, r.favorable_neg);
+    const [absVar,  varPct]  = varCells(numAct,  numBU,  r.favorable_neg);
+
+    let yoyAbs = '—', yoyPct = '—';
+    if (numAct !== null && numLY !== null) {
+      const v = numAct - numLY;
+      const favorable = r.favorable_neg ? v > 0 : v > 0;
+      const cls = Math.abs(v / numLY) > 0.05 ? (favorable ? 'pos-cell' : 'neg-cell') : '';
+      yoyAbs = `<span class="${cls}">${v > 0 ? '+' : ''}${fmt(v)}</span>`;
+    }
+
+    const fw = r.bold ? 'font-weight:700;' : '';
+    const bg = r.bold ? 'background:#EEF1F5;' : '';
+    const trOnclick = r.drillKey
+      ? r.drillKey === 'static'
+        ? `onclick="showVarDrilldown('static','${r.label}',${numMAct},${numMBU},${numAct},${numBU},${numLY!==null?numLY:'null'},${r.fy25!=null?r.fy25:'null'})"`
+        : `onclick="showVarDrilldown('${r.drillKey}','${r.label}')"`
+      : '';
+    const trClass = r.drillKey ? 'var-dd-row' : '';
+    html += `<tr class="${trClass}" ${trOnclick} style="${fw}${bg}" title="${r.drillKey?'Click to drill down':''}">
+      <td>${r.label}${r.drillKey?'<span style="font-size:9px;color:var(--muted);margin-left:5px;opacity:.55;">↗</span>':''}${r.note ? `<span style="color:var(--muted);font-size:10px;font-weight:400;margin-left:4px;">${r.note}</span>` : ''}</td>
+      <td>${numMAct !== null ? fmt(numMAct) : '—'}</td>
+      <td>${numMBU  !== null ? fmt(numMBU)  : '—'}</td>
+      <td>${mAbsVar}</td>
+      <td>${mVarPct}</td>
+      <td>${numAct !== null ? fmt(numAct) : '—'}</td>
+      <td>${numBU  !== null ? fmt(numBU)  : '—'}</td>
+      <td>${absVar}</td>
+      <td>${varPct}</td>
+      <td>${r.fy25 !== null && r.fy25 !== undefined ? fmt(r.fy25) : '—'}</td>
+      <td>${numLY !== null ? fmt(numLY) : '—'}</td>
+    </tr>`;
+  });
+  tbody.innerHTML = html;
+})();
+
+// ── OCF TABLE ─────────────────────────────────────────────────────────────
+(function() {
+  const tbody = document.getElementById('ocfTableBody');
+  const rows = [
+    { label: 'EBITDA', act: 58.1, bu: 87.0, ly: 74.6, favorable_if_higher: true },
+    { label: 'Capex', act: -15.3, bu: -16.4, ly: -4.2, favorable_if_higher: false, note: 'outflow' },
+    { label: 'Δ Inventories', act: -55.6, bu: -105.4, ly: -37.2, favorable_if_higher: true },
+    { label: 'Δ Receivables', act: -64.9, bu: -107.7, ly: -17.3, favorable_if_higher: true },
+    { label: 'Δ Payables', act: 26.1, bu: 33.0, ly: 15.2, favorable_if_higher: true },
+    { label: 'Δ Other WC items', act: -15.5, bu: -7.2, ly: -6.6, favorable_if_higher: true },
+    { label: 'Operating Cash Flow', act: -67.1, bu: -116.3, ly: 24.6, bold: true, favorable_if_higher: true },
+  ];
+
+  let html = '';
+  rows.forEach(r => {
+    const varAbs = r.act - r.bu;
+    const yoyAbs = r.act - r.ly;
+    const varFav = r.favorable_if_higher ? varAbs > 0 : varAbs < 0;
+    const yoyFav = r.favorable_if_higher ? yoyAbs > 0 : yoyAbs < 0;
+    const varPctVal = varAbs / Math.abs(r.bu) * 100;
+    const yoyPctVal = yoyAbs / Math.abs(r.ly) * 100;
+    const varCls = Math.abs(varPctVal) > 5 ? (varFav ? 'pos' : 'neg') : 'warn';
+    const yoyCls = Math.abs(yoyPctVal) > 5 ? (yoyFav ? 'pos' : 'neg') : 'warn';
+
+    const fw = r.bold ? 'font-weight:700; background:#EEF1F5;' : '';
+    html += `<tr style="${fw}">
+      <td>${r.label}${r.note ? `<span style="color:var(--muted);font-size:10px;font-weight:400;margin-left:4px;">${r.note}</span>` : ''}</td>
+      <td>${fmt(r.act)}</td>
+      <td>${fmt(r.bu)}</td>
+      <td><span class="var-pill ${varCls}">${varAbs > 0 ? '+' : ''}${fmt(varAbs)}</span></td>
+      <td>${fmt(r.ly)}</td>
+      <td><span class="var-pill ${yoyCls}">${yoyAbs > 0 ? '+' : ''}${fmt(yoyAbs)}</span></td>
+    </tr>`;
+  });
+  tbody.innerHTML = html;
+})();
+
+// ── KEY OBSERVATIONS ─────────────────────────────────────────────────────
+(function() {
+  const list = document.getElementById('insightList');
+  const revVarPct = (KPI.rev.act - KPI.rev.bu) / KPI.rev.bu * 100;  // -6.7%
+  const ebitdaVarPct = (KPI.ebitda.act - KPI.ebitda.bu) / KPI.ebitda.bu * 100;  // -33.2%
+  const ebitdaMarginAct = KPI.ebitda.act / KPI.rev.act * 100;  // 10.1%
+  const ebitdaMarginLY  = KPI.ebitda.ly  / KPI.rev.ly  * 100;  // 12.7%
+  const ebitdaMarginBU  = KPI.ebitda.bu  / KPI.rev.bu  * 100;  // 14.1%
+  const sgaVar = (KPI.sga.act - KPI.sga.ly) / Math.abs(KPI.sga.ly) * 100;  // +7.7%
+  const pmfRevVar = (118.8 - 98.1) / 98.1 * 100;  // +21.1%
+  const vikRevVar = (83.6 - 96.9) / 96.9 * 100;   // -13.7%
+  const lgpRevVar = (171.2 - 203.5) / 203.5 * 100; // -15.9%
+
+  const insights = [
+    {
+      type: 'neg',
+      text: `<strong>Revenue YTD May 2026 of NOK 575.5M is ${pct(revVarPct)} (NOK ${fmt(KPI.rev.act - KPI.rev.bu)}M) below budget</strong>
+             and ${pct((KPI.rev.act-KPI.rev.ly)/KPI.rev.ly*100)} year-on-year.
+             Lightpoles segment is the primary volume miss at ${pct(lgpRevVar)} vs budget (NOK –${fmt(203.5-171.2)}M), driven by project timing delays and order intake shortfall.`,
+    },
+    {
+      type: 'neg',
+      text: `<strong>EBITDA margin compressed to ${fmt(ebitdaMarginAct)}%, representing a ${fmt(ebitdaMarginBU - ebitdaMarginAct, 0)}-basis-point shortfall vs budget (${fmt(ebitdaMarginBU)}%) and ${fmt(ebitdaMarginLY - ebitdaMarginAct, 0)} bps decline year-on-year.</strong>
+             While gross margins (CM1: 56.2%) improved 350 bps YoY, SGA costs increased ${pct(sgaVar)} (NOK ${fmt(KPI.sga.act - KPI.sga.ly)}M), absorbing the benefit of better gross margins and driving EBITDA degradation.`,
+    },
+    {
+      type: 'neg',
+      text: `<strong>Vik Ørsta AS (Infrastructure segment) is a significant earnings drag with EBITDA of NOK –13.2M YTD</strong>
+             versus a budget of NOK –4.4M, representing an NOK –8.8M adverse variance. Revenue is also ${pct(vikRevVar)} below budget.
+             Structural actions on cost base and project margin recovery are needed to restore performance.`,
+    },
+    {
+      type: 'pos',
+      text: `<strong>PMF Group is the standout performer, with revenue of NOK 118.8M (${pct(pmfRevVar)} above budget)</strong>
+             and EBITDA of NOK 20.3M. This represents the strongest segment contribution, partly offsetting underperformance elsewhere.
+             Sustaining this trajectory through H2 2026 is essential to Group delivery.`,
+    },
+    {
+      type: 'warn',
+      text: `<strong>Operating Cash Flow of NOK –67.1M reflects a NOK –91.7M deterioration versus prior year (LY: +NOK 24.6M).</strong>
+             Operating working capital consumed an additional NOK –64.0M versus last year, principally in receivables (–NOK 47.6M adverse) and inventories (–NOK 18.4M adverse).
+             Capex also stepped up from NOK –4.2M to –15.3M, indicative of an active investment cycle.
+             Cash management discipline and receivables collection are critical priorities.`,
+    },
+    {
+      type: 'neu',
+      text: `<strong>Full-year 2026 EBITDA attainment stands at 21.5% of the NOK 270M budget after 5 months.</strong>
+             To achieve budget, H2 2026 must deliver NOK 212M EBITDA (vs NOK 193M in H2 2025 actual).
+             Forecast (Out) aligns broadly with budget (NOK 250M FY26), implying a degree of H2 recovery — however execution risk remains elevated given current YTD trajectory.`,
+    },
+  ];
+
+  list.innerHTML = insights.map(i => `
+    <li>
+      <div class="insight-dot ${i.type}"></div>
+      <div>${i.text}</div>
+    </li>
+  `).join('');
+})();
+
+// ── SEGMENT PERIOD TOGGLE ────────────────────────────────────────────────
+function setPeriodSeg(p) {
+  const isM = p === 'month';
+  const seg = isM ? SEGMENTS_M : SEGMENTS;
+  const lbl = isM ? 'Month — May 2026' : 'YTD — Jan–May 2026';
+
+  // Toggle buttons in Section 3
+  document.querySelectorAll('#section3 .period-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.period === p));
+
+  // Segment revenue bar (Section 2)
+  document.getElementById('segRevTitle').textContent =
+    `Segment Revenue — ${lbl} vs Budget vs Prior Year (NOK millions)`;
+  chartSegBar.data.datasets[0].data = seg.rev_ly;
+  chartSegBar.data.datasets[1].data = seg.rev_act;
+  chartSegBar.data.datasets[2].data = seg.rev_bu;
+  chartSegBar.update();
+
+  // Segment EBITDA bar (Section 3)
+  document.getElementById('segEbitdaTitle').textContent =
+    `EBITDA by Segment — ${lbl} vs Budget vs Prior Year (NOK millions)`;
+  chartSegEbitda.data.datasets[0].data = seg.ebitda_ly;
+  chartSegEbitda.data.datasets[1].data = seg.ebitda_act;
+  chartSegEbitda.data.datasets[1].backgroundColor =
+    seg.ebitda_act.map(v => v < 0 ? 'rgba(253,142,96,0.85)' : 'rgba(60,184,110,0.85)');
+  chartSegEbitda.data.datasets[2].data = seg.ebitda_bu;
+  chartSegEbitda.update();
+
+  // EBITDA Bridge
+  const bridgeLbl = isM ? 'EBITDA Bridge — May26 vs LY (NOK millions)' : 'EBITDA Bridge — YTD May26 vs LY (NOK millions)';
+  document.getElementById('bridgeTitle').textContent = bridgeLbl;
+  renderBridge(document.getElementById('ebitdaBridge'), EBITDA_BRIDGE[p]);
+}
+
+document.body.classList.add('view-ytd');
+
+// ── OUTLOOK / FORWARD-LOOKING CHARTS ─────────────────────────────────────
+(function() {
+  const revBudgetH2 = REV.m2026bu.map((v, i) => i < 5 ? null : v);
+  const ebiBudgetH2 = EBITDA.m2026bu.map((v, i) => i < 5 ? null : v);
+  const revRunRate  = REV.m2026bu.map((v, i) => i < 5 ? null : 115.1);
+  const ebiRunRate  = EBITDA.m2026bu.map((v, i) => i < 5 ? null : 11.6);
+
+  const baseOpts = {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 10, padding: 10 } },
+      datalabels: { display: false },
+      tooltip: { callbacks: { label: c => ` ${c.dataset.label}: NOK ${c.parsed.y != null ? fmt(c.parsed.y) : '—'}M` } },
+    },
+    scales: {
+      x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+      y: { grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 10 }, callback: v => v + 'M' } },
+    },
+  };
+
+  // ── Full-Year Revenue ──
+  new Chart(document.getElementById('chartFYRevenue').getContext('2d'), {
+    data: {
+      labels: MONTHS,
+      datasets: [
+        { type: 'bar',  label: '2026 Actual (Jan–May)',   data: REV.m2026a,
+          backgroundColor: 'rgba(60,184,110,0.88)', borderColor: '#3CB86E', borderWidth: 1, borderRadius: 3 },
+        { type: 'bar',  label: 'H2 Budget (to achieve)',  data: revBudgetH2,
+          backgroundColor: 'rgba(171,196,255,0.25)', borderColor: '#7A9EFF', borderWidth: 1.5, borderRadius: 3 },
+        { type: 'line', label: 'Run-Rate Forecast (Jun–Dec)', data: revRunRate,
+          borderColor: '#FD8E60', borderWidth: 2.5, borderDash: [6,4],
+          pointRadius: 3, pointBackgroundColor: '#FD8E60', fill: false, tension: 0 },
+        { type: 'line', label: '2025 LY', data: REV.m2025,
+          borderColor: 'rgba(33,36,39,0.38)', borderWidth: 1.5, borderDash: [3,2],
+          pointRadius: 2, fill: false, tension: 0.2 },
+      ],
+    },
+    options: baseOpts,
+  });
+
+  // ── Full-Year EBITDA ──
+  new Chart(document.getElementById('chartFYEbitda').getContext('2d'), {
+    data: {
+      labels: MONTHS,
+      datasets: [
+        { type: 'bar',  label: '2026 Actual (Jan–May)',   data: EBITDA.m2026a,
+          backgroundColor: 'rgba(60,184,110,0.85)', borderColor: '#3CB86E', borderWidth: 1, borderRadius: 3 },
+        { type: 'bar',  label: 'H2 Budget (to achieve)',  data: ebiBudgetH2,
+          backgroundColor: 'rgba(52,81,63,0.20)', borderColor: '#34513F', borderWidth: 1.5, borderRadius: 3 },
+        { type: 'line', label: 'Run-Rate Forecast (Jun–Dec)', data: ebiRunRate,
+          borderColor: '#FD8E60', borderWidth: 2.5, borderDash: [6,4],
+          pointRadius: 3, pointBackgroundColor: '#FD8E60', fill: false, tension: 0 },
+        { type: 'line', label: '2025 LY', data: EBITDA.m2025,
+          borderColor: 'rgba(33,36,39,0.38)', borderWidth: 1.5, borderDash: [3,2],
+          pointRadius: 2, fill: false, tension: 0.2 },
+      ],
+    },
+    options: baseOpts,
+  });
+
+  // ── FY Scenario Comparison (dual axis) ──
+  new Chart(document.getElementById('chartFYScenarios').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['FY 2025 Actual', 'FY 2026 Budget', 'FY 2026 Run-Rate'],
+      datasets: [
+        {
+          label: 'Revenue (NOKm)',
+          data: [1486.8, 1585.7, 1381],
+          backgroundColor: ['rgba(33,36,39,0.65)', 'rgba(171,196,255,0.88)', 'rgba(253,142,96,0.75)'],
+          borderColor:     ['#212427', '#7A9EFF', '#FD8E60'],
+          borderWidth: 1.5, borderRadius: 5,
+          yAxisID: 'yRev',
+        },
+        {
+          label: 'EBITDA (NOKm)',
+          data: [215.7, 270.0, 139],
+          backgroundColor: ['rgba(33,36,39,0.35)', 'rgba(52,81,63,0.78)', 'rgba(253,142,96,0.42)'],
+          borderColor:     ['#212427', '#34513F', '#FD8E60'],
+          borderWidth: 1.5, borderRadius: 5,
+          yAxisID: 'yEbitda',
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 10, padding: 12 } },
+        datalabels: {
+          display: true,
+          anchor: 'end', align: 'top', clip: false,
+          formatter: v => 'NOK ' + fmt(v) + 'M',
+          font: { size: 9, weight: '700' },
+          color: '#212427',
+        },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: NOK ${fmt(c.parsed.y)}M` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 12, weight: '600' } } },
+        yRev: {
+          type: 'linear', position: 'left',
+          min: 0, max: 2100,
+          grid: { color: 'rgba(0,0,0,0.06)' },
+          ticks: { font: { size: 10 }, callback: v => fmt(v) + 'M' },
+          title: { display: true, text: 'Revenue (NOK millions)', font: { size: 9 } },
+        },
+        yEbitda: {
+          type: 'linear', position: 'right',
+          min: 0, max: 360,
+          grid: { display: false },
+          ticks: { font: { size: 10 }, callback: v => v + 'M' },
+          title: { display: true, text: 'EBITDA (NOK millions)', font: { size: 9 } },
+        },
+      },
+    },
+  });
+})();
+
+// ── EBITDA MARGIN % TREND ─────────────────────────────────────────────────
+(function() {
+  const ebiMargin25  = EBITDA.m2025.map((v,i)  => +(v / REV.m2025[i]  * 100).toFixed(1));
+  const ebiMarginAct = REV.m2026a.map((v,i)    => v === null ? null : +(EBITDA.m2026a[i] / v * 100).toFixed(1));
+  const ebiMarginBU  = REV.m2026bu.map((v,i)   => +(EBITDA.m2026bu[i] / v * 100).toFixed(1));
+  if (!document.getElementById('chartMarginTrend')) return;
+  new Chart(document.getElementById('chartMarginTrend'), {
+    type: 'line',
+    data: {
+      labels: MONTHS,
+      datasets: [
+        { label: '2026 Actual %',   data: ebiMarginAct,
+          borderColor: '#3CB86E', backgroundColor: 'rgba(60,184,110,0.08)',
+          borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#3CB86E',
+          tension: 0.3, spanGaps: false, fill: false },
+        { label: '2026 Budget %',   data: ebiMarginBU,
+          borderColor: '#6878D0', backgroundColor: 'transparent',
+          borderWidth: 2, borderDash: [6,3], pointRadius: 3, pointBackgroundColor: '#6878D0',
+          tension: 0.3 },
+        { label: '2025 LY %',      data: ebiMargin25,
+          borderColor: '#8A8A7A', backgroundColor: 'transparent',
+          borderWidth: 1.5, borderDash: [4,3], pointRadius: 2, pointBackgroundColor: '#8A8A7A',
+          tension: 0.3 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 10, padding: 10 } },
+        datalabels: { display: false },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y !== null ? c.parsed.y.toFixed(1) + '%' : '—'}` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+        y: {
+          grid: { color: 'rgba(0,0,0,0.06)' },
+          ticks: { font: { size: 10 }, callback: v => v + '%' },
+          title: { display: true, text: 'EBITDA Margin %', font: { size: 9 } },
+        },
+      },
+    },
+  });
+})();
+
+// ── LTM EBITDA CHART ──────────────────────────────────────────────────────
+(function() {
+  const nAct = EBITDA.m2026a.filter(v => v !== null).length;
+  const ltm = Array.from({length: nAct}, (_, i) => {
+    const tail25 = EBITDA.m2025.slice(i + 1).reduce((a, b) => a + b, 0);
+    const head26 = EBITDA.m2026a.slice(0, i + 1).reduce((a, b) => a + b, 0);
+    return +(tail25 + head26).toFixed(1);
+  });
+  const ltmLabels = MONTHS.slice(0, nAct).map(m => m + ' 2026');
+  if (!document.getElementById('chartLtmEbitda')) return;
+  new Chart(document.getElementById('chartLtmEbitda'), {
+    type: 'bar',
+    data: {
+      labels: ltmLabels,
+      datasets: [
+        { type: 'bar',  label: 'LTM EBITDA',            data: ltm,
+          backgroundColor: 'rgba(60,184,110,0.80)', borderColor: '#3CB86E', borderWidth: 1.5, borderRadius: 4 },
+        { type: 'line', label: 'FY 2025 Actual (215.7M)', data: ltm.map(() => 215.7),
+          borderColor: '#8A8A7A', backgroundColor: 'transparent',
+          borderWidth: 1.5, borderDash: [6,3], pointRadius: 0, tension: 0 },
+        { type: 'line', label: 'FY 2026 Budget (270.0M)', data: ltm.map(() => 270.0),
+          borderColor: '#6878D0', backgroundColor: 'transparent',
+          borderWidth: 1.5, borderDash: [6,3], pointRadius: 0, tension: 0 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 10, padding: 10 } },
+        datalabels: {
+          display: ctx => ctx.datasetIndex === 0,
+          anchor: 'end', align: 'top',
+          formatter: v => fmt(v),
+          font: { size: 11, weight: '700' }, color: '#2A6640',
+        },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: NOK ${fmt(c.parsed.y)}M` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: {
+          min: 150, max: 290,
+          grid: { color: 'rgba(0,0,0,0.06)' },
+          ticks: { font: { size: 10 }, callback: v => fmt(v) + 'M' },
+        },
+      },
+    },
+  });
+})();
+
+// ── OWC CHARTS ────────────────────────────────────────────────────────────
+(function() {
+  const compColors  = OWC_DATA.compAct.map(v    => v < 0 ? 'rgba(253,142,96,0.80)' : 'rgba(60,184,110,0.80)');
+  const compBorders = OWC_DATA.compAct.map(v    => v < 0 ? '#FD8E60' : '#3CB86E');
+  const perColors   = OWC_DATA.periodValues.map(v => v >= 0 ? 'rgba(60,184,110,0.80)' : 'rgba(253,142,96,0.80)');
+  const perBorders  = OWC_DATA.periodValues.map(v => v >= 0 ? '#3CB86E' : '#FD8E60');
+
+  const dlOpts = {
+    display: true,
+    anchor: 'end',
+    align:  ctx => ctx.dataset.data[ctx.dataIndex] < 0 ? 'bottom' : 'top',
+    formatter: v => (v > 0 ? '+' : '') + fmt(v),
+    font: { size: 10, weight: '700' },
+    color: ctx => ctx.dataset.data[ctx.dataIndex] < 0 ? '#C05820' : '#2A6640',
+  };
+
+  if (!document.getElementById('chartOwcComponents')) return;
+  new Chart(document.getElementById('chartOwcComponents'), {
+    type: 'bar',
+    data: {
+      labels: OWC_DATA.compLabels,
+      datasets: [{ label: 'Cash Impact YTD May 2026', data: OWC_DATA.compAct,
+        backgroundColor: compColors, borderColor: compBorders, borderWidth: 1.5, borderRadius: 4 }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }, datalabels: dlOpts,
+        tooltip: { callbacks: { label: c => ` Cash impact: NOK ${fmt(c.parsed.y)}M` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+        y: { grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 10 }, callback: v => fmt(v) + 'M' } },
+      },
+    },
+  });
+
+  if (!document.getElementById('chartOwcPeriods')) return;
+  new Chart(document.getElementById('chartOwcPeriods'), {
+    type: 'bar',
+    data: {
+      labels: OWC_DATA.periodLabels,
+      datasets: [{ label: 'OWC Cash Movement', data: OWC_DATA.periodValues,
+        backgroundColor: perColors, borderColor: perBorders, borderWidth: 1.5, borderRadius: 4 }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false }, datalabels: dlOpts,
+        tooltip: { callbacks: { label: c => ` OWC movement: NOK ${fmt(c.parsed.y)}M` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: { grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 10 }, callback: v => fmt(v) + 'M' } },
+      },
+    },
+  });
+})();
+
+// ── BA HELPER FUNCTIONS ───────────────────────────────────────────────────
+const LTM_LBL = ['Jun25','Jul25','Aug25','Sep25','Oct25','Nov25','Dec25','Jan26','Feb26','Mar26','Apr26','May26'];
+
+function mkLTM(act5, buFull) {
+  const sumArr = a => a.reduce((s,v) => s + (v||0), 0);
+  const scale  = sumArr(buFull.slice(0,5)) > 0 ? sumArr(act5) / sumArr(buFull.slice(0,5)) : 1;
+  return [...buFull.slice(5,12).map(v => parseFloat((v*scale).toFixed(2))), ...act5];
+}
+
+function buildComboChartBA(id, actArr, buArr, lyArr, opts) {
+  opts = opts || {};
+  const isPct  = opts.isPct  || false;
+  const nAct   = actArr.length;
+  const actLine = MONTHS.map((_,i) => i < nAct ? actArr[i] : null);
+  const lyBars  = MONTHS.map((_,i) => i < 12   ? lyArr[i]  : null);
+  const buLine  = buArr.slice(0, 12);
+  const fmt2    = v => v === null ? '' : (isPct ? v.toFixed(1) + '%' : fmt(v));
+
+  new Chart(document.getElementById(id), {
+    data: {
+      labels: MONTHS,
+      datasets: [
+        { type: 'bar',  label: 'LY 2025',     data: lyBars,
+          backgroundColor: 'rgba(33,36,39,0.14)', borderColor: 'rgba(33,36,39,0.28)',
+          borderWidth: 1, borderRadius: 2, order: 3 },
+        { type: 'line', label: 'Actual 2026',  data: actLine,
+          borderColor: '#3CB86E', backgroundColor: 'rgba(60,184,110,0.08)',
+          borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#3CB86E',
+          tension: 0.3, fill: false, spanGaps: false, order: 1 },
+        { type: 'line', label: 'Budget 2026',  data: buLine,
+          borderColor: '#6878D0', backgroundColor: 'transparent',
+          borderWidth: 1.5, borderDash: [6,3], pointRadius: 0, tension: 0, order: 2 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        datalabels: {
+          display: ctx => ctx.datasetIndex === 1 && ctx.dataset.data[ctx.dataIndex] !== null,
+          anchor: 'end', align: 'top', clip: false,
+          formatter: v => fmt2(v),
+          font: { size: 9, weight: '700' }, color: '#2A6640',
+        },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${fmt2(c.parsed.y)}` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 9 }, maxRotation: 0 } },
+        y: { grid: { color: 'rgba(0,0,0,0.06)' },
+          ticks: { font: { size: 9 }, callback: v => isPct ? v.toFixed(0) + '%' : fmt(v) } },
+      },
+    },
+  });
+}
+
+// ── HSE CHARTS ────────────────────────────────────────────────────────────
+(function() {
+  new Chart(document.getElementById('BA-lti-chart'), {
+    type: 'bar',
+    data: {
+      labels: MONTHS5,
+      datasets: [{ label: 'LTI Incidents', data: BA_HSE.ltiMonthly,
+        backgroundColor: BA_HSE.ltiMonthly.map(v => v > 0 ? 'rgba(253,142,96,0.80)' : 'rgba(60,184,110,0.45)'),
+        borderColor: BA_HSE.ltiMonthly.map(v => v > 0 ? '#FD8E60' : '#3CB86E'),
+        borderWidth: 1.5, borderRadius: 3 }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false },
+        datalabels: { display: ctx => ctx.dataset.data[ctx.dataIndex] > 0,
+          anchor: 'end', align: 'top', formatter: v => v,
+          font: { size: 11, weight: '700' }, color: '#C05820' } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 9 } } },
+        y: { min: 0, max: 3, grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 9 }, stepSize: 1 } },
+      },
+    },
+  });
+
+  new Chart(document.getElementById('BA-sl-chart'), {
+    data: {
+      labels: MONTHS5,
+      datasets: [
+        { type: 'bar',  label: 'Actual %', data: BA_HSE.slMonthly,
+          backgroundColor: 'rgba(253,142,96,0.65)', borderColor: '#FD8E60', borderWidth: 1.5, borderRadius: 3 },
+        { type: 'line', label: 'Budget %', data: BA_HSE.slBUMonthly,
+          borderColor: '#6878D0', borderWidth: 1.5, borderDash: [4,3], pointRadius: 0, tension: 0 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, datalabels: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 9 } } },
+        y: { min: 3, max: 7, grid: { color: 'rgba(0,0,0,0.06)' },
+          ticks: { font: { size: 9 }, callback: v => v + '%' } },
+      },
+    },
+  });
+
+  new Chart(document.getElementById('BA-hw-chart'), {
+    type: 'bar',
+    data: {
+      labels: ['LPL','Masts','SMX','VIO','PMF'],
+      datasets: [{ label: 'Hours', data: BA_HSE.hwValues,
+        backgroundColor: 'rgba(60,184,110,0.70)', borderColor: '#3CB86E', borderWidth: 1.5, borderRadius: 3 }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false },
+        datalabels: { display: true, anchor: 'end', align: 'top',
+          formatter: v => (v/1000).toFixed(0) + 'k', font: { size: 9, weight: '600' }, color: '#2A6640' } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 9 } } },
+        y: { min: 0, max: 40000, grid: { color: 'rgba(0,0,0,0.06)' },
+          ticks: { font: { size: 9 }, callback: v => (v/1000) + 'k' } },
+      },
+    },
+  });
+})();
+
+// ── ORDER CHARTS ──────────────────────────────────────────────────────────
+(function() {
+  new Chart(document.getElementById('BA-order-chart'), {
+    data: {
+      labels: MONTHS5,
+      datasets: [
+        { type: 'bar',  label: 'Revenue',     data: REV.m2026a.slice(0,5),
+          backgroundColor: 'rgba(33,36,39,0.15)', borderColor: 'rgba(33,36,39,0.35)',
+          borderWidth: 1, borderRadius: 2, yAxisID: 'y', order: 3 },
+        { type: 'bar',  label: 'Order Intake', data: BA_ORDER.intake,
+          backgroundColor: 'rgba(60,184,110,0.75)', borderColor: '#3CB86E',
+          borderWidth: 1, borderRadius: 2, yAxisID: 'y', order: 2 },
+        { type: 'line', label: 'Order Stock',  data: BA_ORDER.stock,
+          borderColor: '#6878D0', backgroundColor: 'transparent',
+          borderWidth: 2, pointRadius: 4, pointBackgroundColor: '#6878D0',
+          tension: 0.3, yAxisID: 'y2', order: 1 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 10, padding: 8 } },
+        datalabels: { display: false },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: NOK ${fmt(c.parsed.y)}M` } },
+      },
+      scales: {
+        x:  { grid: { display: false }, ticks: { font: { size: 10 } } },
+        y:  { grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 9 }, callback: v => fmt(v,0) } },
+        y2: { position: 'right', grid: { display: false }, ticks: { font: { size: 9 }, callback: v => fmt(v,0) },
+          title: { display: true, text: 'Order Stock', font: { size: 9 } } },
+      },
+    },
+  });
+
+  new Chart(document.getElementById('BA-order-bridge-chart'), {
+    type: 'bar',
+    data: {
+      labels: BA_ORDER.coLabels,
+      datasets: [
+        { label: 'Actual YTD', data: BA_ORDER.coYtdAct,
+          backgroundColor: 'rgba(60,184,110,0.80)', borderColor: '#3CB86E', borderWidth: 1.5, borderRadius: 4 },
+        { label: 'Budget YTD', data: BA_ORDER.coYtdBU,
+          backgroundColor: 'rgba(104,120,208,0.55)', borderColor: '#6878D0', borderWidth: 1.5, borderRadius: 4 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 10, padding: 8 } },
+        datalabels: { display: true, anchor: 'end', align: 'top', clip: false,
+          formatter: v => fmt(v,0), font: { size: 10, weight: '700' }, color: '#212427' },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: NOK ${fmt(c.parsed.y)}M` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+        y: { min: 0, grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 10 }, callback: v => fmt(v,0) + 'M' } },
+      },
+    },
+  });
+})();
+
+// ── REVENUE & EBITDA TREND CHARTS ─────────────────────────────────────────
+(function() {
+  const act5 = arr => arr.slice(0, 5);
+
+  buildComboChartBA('BA-rev-chart',    act5(REV.m2026a),    REV.m2026bu,    REV.m2025);
+  buildComboChartBA('BA-ebitda-chart', act5(EBITDA.m2026a), EBITDA.m2026bu, EBITDA.m2025);
+  buildComboChartBA('BA-opex-chart',   act5(SGA.m2026a),    SGA.m2026bu,    SGA.m2025);
+
+  // Margin % chart
+  const mAct = act5(REV.m2026a).map((v,i) => +(EBITDA.m2026a[i] / v * 100).toFixed(1));
+  const mBU  = REV.m2026bu.slice(0,12).map((v,i) => +(EBITDA.m2026bu[i] / v * 100).toFixed(1));
+  const mLY  = REV.m2025.map((v,i) => +(EBITDA.m2025[i] / v * 100).toFixed(1));
+  buildComboChartBA('BA-cm3-chart', mAct, mBU, mLY, { isPct: true });
+
+  // LTM Revenue
+  const ltmRev  = mkLTM(act5(REV.m2026a), REV.m2026bu);
+  const refRevFY25  = ltmRev.map(() => KPI.rev.fy25);
+  const refRevBU    = ltmRev.map(() => KPI.rev.fybu);
+  new Chart(document.getElementById('BA-ltm-rev-chart'), {
+    type: 'bar',
+    data: {
+      labels: LTM_LBL,
+      datasets: [
+        { label: 'Monthly contribution', data: ltmRev,
+          backgroundColor: ltmRev.map((_,i) => i < 7 ? 'rgba(33,36,39,0.22)' : 'rgba(60,184,110,0.75)'),
+          borderColor:     ltmRev.map((_,i) => i < 7 ? 'rgba(33,36,39,0.40)' : '#3CB86E'),
+          borderWidth: 1.5, borderRadius: 3 },
+        { type: 'line', label: 'FY 2025 (' + fmt(KPI.rev.fy25,0) + 'M)', data: refRevFY25,
+          borderColor: 'rgba(33,36,39,0.45)', borderWidth: 1.5, borderDash: [5,3], pointRadius: 0 },
+        { type: 'line', label: 'FY 2026 BU (' + fmt(KPI.rev.fybu,0) + 'M)', data: refRevBU,
+          borderColor: '#6878D0', borderWidth: 1.5, borderDash: [6,3], pointRadius: 0 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 9 }, boxWidth: 10, padding: 8 } },
+        datalabels: { display: false },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: NOK ${fmt(c.parsed.y)}M` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 9 }, maxRotation: 45 } },
+        y: { grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 9 }, callback: v => fmt(v,0) } },
+      },
+    },
+  });
+
+  // LTM EBITDA
+  const ltmEbi = mkLTM(act5(EBITDA.m2026a), EBITDA.m2026bu);
+  const refEbiFY25 = ltmEbi.map(() => KPI.ebitda.fy25);
+  const refEbiBU   = ltmEbi.map(() => KPI.ebitda.fybu);
+  new Chart(document.getElementById('BA-ltm-ebitda-chart'), {
+    type: 'bar',
+    data: {
+      labels: LTM_LBL,
+      datasets: [
+        { label: 'Monthly contribution', data: ltmEbi,
+          backgroundColor: ltmEbi.map((_,i) => i < 7 ? 'rgba(33,36,39,0.22)' : 'rgba(60,184,110,0.75)'),
+          borderColor:     ltmEbi.map((_,i) => i < 7 ? 'rgba(33,36,39,0.40)' : '#3CB86E'),
+          borderWidth: 1.5, borderRadius: 3 },
+        { type: 'line', label: 'FY 2025 (' + fmt(KPI.ebitda.fy25) + 'M)', data: refEbiFY25,
+          borderColor: 'rgba(33,36,39,0.45)', borderWidth: 1.5, borderDash: [5,3], pointRadius: 0 },
+        { type: 'line', label: 'FY 2026 BU (' + fmt(KPI.ebitda.fybu) + 'M)', data: refEbiBU,
+          borderColor: '#6878D0', borderWidth: 1.5, borderDash: [6,3], pointRadius: 0 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 9 }, boxWidth: 10, padding: 8 } },
+        datalabels: { display: false },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: NOK ${fmt(c.parsed.y)}M` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 9 }, maxRotation: 45 } },
+        y: { grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 9 }, callback: v => fmt(v,0) } },
+      },
+    },
+  });
+})();
+
+// ── OPWC CHARTS (company analysis layout) ─────────────────────────────────
+(function() {
+  new Chart(document.getElementById('BA-opwc-chart'), {
+    data: {
+      labels: MONTHS5,
+      datasets: [
+        { type: 'bar',  label: 'LY',     data: BA_OPWC.opwcLY,
+          backgroundColor: 'rgba(33,36,39,0.14)', borderColor: 'rgba(33,36,39,0.28)',
+          borderWidth: 1, borderRadius: 2, order: 3 },
+        { type: 'line', label: 'Actual', data: BA_OPWC.opwcAct,
+          borderColor: '#3CB86E', borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#3CB86E',
+          fill: false, tension: 0.3, order: 1 },
+        { type: 'line', label: 'Budget', data: BA_OPWC.opwcBU,
+          borderColor: '#6878D0', borderWidth: 1.5, borderDash: [6,3], pointRadius: 0, tension: 0, order: 2 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 10, padding: 8 } },
+        datalabels: { display: ctx => ctx.datasetIndex === 1,
+          anchor: 'end', align: 'top', formatter: v => fmt(v,0),
+          font: { size: 10, weight: '700' }, color: '#2A6640' },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: NOK ${fmt(c.parsed.y)}M` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+        y: { min: 150, grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 10 }, callback: v => fmt(v,0) } },
+      },
+    },
+  });
+
+  new Chart(document.getElementById('BA-overdue-chart'), {
+    type: 'bar',
+    data: {
+      labels: MONTHS5,
+      datasets: [{ label: 'Overdue (NOK M)', data: BA_OPWC.overdue,
+        backgroundColor: 'rgba(253,142,96,0.70)', borderColor: '#FD8E60', borderWidth: 1.5, borderRadius: 3 }],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false },
+        datalabels: { display: true, anchor: 'end', align: 'top',
+          formatter: v => fmt(v,0), font: { size: 9, weight: '700' }, color: '#C05820' } },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 9 } } },
+        y: { min: 0, grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { font: { size: 9 }, callback: v => fmt(v,0) } },
+      },
+    },
+  });
+})();
+
+// ── ROIC CHART ────────────────────────────────────────────────────────────
+(function() {
+  const IC = KPI.ebitda.fy25 / 0.134;
+  const nAct = EBITDA.m2026a.filter(v => v !== null).length;
+  const ltmEbi = Array.from({length: nAct}, (_, i) => {
+    return EBITDA.m2025.slice(i + 1).reduce((a, b) => a + b, 0)
+         + EBITDA.m2026a.slice(0, i + 1).reduce((a, b) => a + b, 0);
+  });
+  const ltmRoic  = ltmEbi.map(v => +(v / IC * 100).toFixed(1));
+  const ltmLabels = MONTHS.slice(0, nAct).map(m => m + ' 2026');
+  new Chart(document.getElementById('chartRoic'), {
+    type: 'line',
+    data: {
+      labels: ltmLabels,
+      datasets: [
+        { label: 'LTM ROIC %', data: ltmRoic,
+          borderColor: '#3CB86E', backgroundColor: 'rgba(60,184,110,0.10)',
+          borderWidth: 2.5, pointRadius: 5, pointBackgroundColor: '#3CB86E',
+          tension: 0.3, fill: true },
+        { label: 'FY 2026 Budget (16.5%)', data: ltmRoic.map(() => 16.5),
+          borderColor: '#6878D0', backgroundColor: 'transparent',
+          borderWidth: 1.5, borderDash: [6,3], pointRadius: 0, tension: 0 },
+        { label: 'FY 2025 Actual (13.4%)', data: ltmRoic.map(() => 13.4),
+          borderColor: '#8A8A7A', backgroundColor: 'transparent',
+          borderWidth: 1.5, borderDash: [4,3], pointRadius: 0, tension: 0 },
+      ],
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 10 }, boxWidth: 10, padding: 10 } },
+        datalabels: {
+          display: ctx => ctx.datasetIndex === 0,
+          anchor: 'center', align: 'top',
+          formatter: v => v.toFixed(1) + '%',
+          font: { size: 10, weight: '700' }, color: '#2A6640',
+        },
+        tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y.toFixed(1)}%` } },
+      },
+      scales: {
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+        y: {
+          min: 10, max: 20,
+          grid: { color: 'rgba(0,0,0,0.06)' },
+          ticks: { font: { size: 10 }, callback: v => v + '%' },
+        },
+      },
+    },
+  });
+})();
+
+// ── Q&A ASSISTANT ──────────────────────────────────────────────────────────
+var qaPeriod = 'ytd';
+
+var QA_PERIOD_LABELS = {
+  month:  'May 2026',
+  ytd:    'YTD Jan–May 2026',
+  ltm:    'LTM Jun 2025–May 2026',
+  fy2025: 'FY 2025 (Full Year)',
+  fy2024: 'FY 2024 (Full Year)'
+};
+
+function qaSetPeriod(p) {
+  qaPeriod = p;
+  ['month','ytd','ltm','fy2025','fy2024'].forEach(function(id) {
+    var el = document.getElementById('qa-p-'+id);
+    if (el) { el.classList.toggle('qa-period-active', id === p); }
+  });
+  var lbl = document.getElementById('qa-period-label');
+  if (lbl) lbl.textContent = QA_PERIOD_LABELS[p] || p;
+}
+
+function qaSubmit() {
+  const inp = document.getElementById('qa-input');
+  const q = inp.value.trim();
+  if (!q) return;
+  inp.value = '';
+  qaAsk(q);
+}
+
+function qaAsk(q) {
+  var history = document.getElementById('qa-history');
+  var pl = QA_PERIOD_LABELS[qaPeriod] || qaPeriod;
+
+  var userDiv = document.createElement('div');
+  userDiv.className = 'qa-msg qa-user-msg';
+  userDiv.innerHTML = '<div class="qa-bubble qa-user-bubble">' + q + '<span style="display:block;font-size:10px;opacity:.6;margin-top:4px;">' + pl + '</span></div>';
+  history.appendChild(userDiv);
+
+  var answer = qaAnswer(q);
+  var botDiv = document.createElement('div');
+  botDiv.className = 'qa-msg qa-bot-msg';
+  botDiv.innerHTML = '<div class="qa-bubble qa-bot-bubble">' + answer + '</div>';
+  history.appendChild(botDiv);
+
+  history.scrollTop = history.scrollHeight;
+}
+
+// ── Module-level formatting helpers ──────────────────────────────────────
+function qaF(v,d) { d=d===undefined?1:d; return (v===null||v===undefined)?'—':Math.abs(v).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function qaPm(v,d) { d=d===undefined?1:d; return v===null?'—':(v>=0?'+':'')+v.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function qaPct(a,b) { return b ? (((a-b)/Math.abs(b))*100).toFixed(1) : null; }
+function qaSgn(v) { return v>=0?'+':''; }
+
+// ── Period data helpers ───────────────────────────────────────────────────
+function qaRevData() {
+  var r=REV, k=KPI.rev;
+  if (qaPeriod==='month')  return {act:r.m2026a[4], bu:r.m2026bu[4], ly:r.m2025[4], lyLbl:'May 2025'};
+  if (qaPeriod==='ytd')    return {act:k.act, bu:k.bu, ly:k.ly, lyLbl:'YTD May 2025'};
+  if (qaPeriod==='ltm') {
+    var act = r.m2025.slice(5).reduce(function(a,b){return a+b;},0) + r.m2026a.slice(0,5).reduce(function(a,b){return a+(b||0);},0);
+    return {act:act, bu:null, ly:k.fy25, lyLbl:'FY 2025 (context)', note:'LTM = Jun 2025–May 2026. Budget comparison not available for rolling 12m.'};
+  }
+  if (qaPeriod==='fy2025') return {act:k.fy25, bu:k.fybu, ly:k.fy24, lyLbl:'FY 2024', buLbl:'FY 2026 Budget'};
+  if (qaPeriod==='fy2024') return {act:k.fy24, bu:null, ly:null, note:'Revenue total only. Detailed FY 2024 monthly data not in this report.'};
+  return {act:k.act, bu:k.bu, ly:k.ly, lyLbl:'YTD May 2025'};
+}
+
+function qaEbitdaData() {
+  var e=EBITDA, k=KPI.ebitda, kR=KPI.rev;
+  if (qaPeriod==='month') return {act:e.m2026a[4], rAct:REV.m2026a[4], bu:e.m2026bu[4], rBu:REV.m2026bu[4], ly:e.m2025[4], rLy:REV.m2025[4], lyLbl:'May 2025'};
+  if (qaPeriod==='ytd')   return {act:k.act, rAct:kR.act, bu:k.bu, rBu:kR.bu, ly:k.ly, rLy:kR.ly, lyLbl:'YTD May 2025'};
+  if (qaPeriod==='ltm') {
+    var eAct = e.m2025.slice(5).reduce(function(a,b){return a+b;},0) + e.m2026a.slice(0,5).reduce(function(a,b){return a+(b||0);},0);
+    var rAct = REV.m2025.slice(5).reduce(function(a,b){return a+b;},0) + REV.m2026a.slice(0,5).reduce(function(a,b){return a+(b||0);},0);
+    var eLY  = e.m2025.reduce(function(a,b){return a+b;},0);
+    return {act:eAct, rAct:rAct, bu:null, ly:eLY, rLy:kR.fy25, lyLbl:'FY 2025 (context)', note:'LTM = Jun 2025–May 2026. Budget not available for rolling 12m.'};
+  }
+  if (qaPeriod==='fy2025') return {act:k.fy25, rAct:kR.fy25, bu:k.fybu, rBu:kR.fybu, ly:null, lyLbl:null, buLbl:'FY 2026 Budget'};
+  if (qaPeriod==='fy2024') return {act:null, note:'FY 2024 EBITDA data not available in this report.'};
+  return {act:k.act, rAct:kR.act, bu:k.bu, rBu:kR.bu, ly:k.ly, rLy:kR.ly};
+}
+
+function qaSgaData() {
+  var s=SGA, k=KPI.sga;
+  if (qaPeriod==='month') return {act:s.m2026a[4], bu:s.m2026bu[4], ly:s.m2025[4], lyLbl:'May 2025'};
+  if (qaPeriod==='ytd')   return {act:k.act, bu:k.bu, ly:k.ly, lyLbl:'YTD May 2025'};
+  if (qaPeriod==='ltm') {
+    var act = s.m2025.slice(5).reduce(function(a,b){return a+b;},0) + s.m2026a.slice(0,5).reduce(function(a,b){return a+(b||0);},0);
+    return {act:act, bu:null, ly:k.fy25, lyLbl:'FY 2025'};
+  }
+  if (qaPeriod==='fy2025') return {act:k.fy25, bu:null, ly:null};
+  if (qaPeriod==='fy2024') return {act:null, note:'FY 2024 SGA data not available.'};
+  return {act:k.act, bu:k.bu, ly:k.ly};
+}
+
+function qaOcfBlock(p) {
+  var k=KPI.ocf;
+  if (p==='fy2025') return '<strong>OCF — FY 2025 (Full Year): NOK '+qaF(k.fy25)+'m</strong>\n\nFY 2025 capex: NOK '+qaF(Math.abs(KPI.capex.fy25))+'m.';
+  var conv=(k.act/KPI.ebitda.act*100).toFixed(0);
+  return '<strong>YTD Operating Cash Flow (Jan–May 2026): NOK '+qaPm(k.act)+'m</strong>'+(k.act<0?' (outflow)':'')+'\n\nvs Budget ('+qaPm(k.bu)+'m): '+qaPm(k.act-k.bu)+'m\nvs LY ('+qaPm(k.ly)+'m): '+qaPm(k.act-k.ly)+'m\n\nCash conversion: '+conv+'% of EBITDA\nCapex YTD: NOK '+qaF(Math.abs(KPI.capex.act))+'m  (Budget: '+qaF(Math.abs(KPI.capex.bu))+'m)\n\nWorking capital build is the main driver of the cash outflow.';
+}
+
+function qaEbitdaBridgeBlock(p) {
+  var bridge = (p==='month') ? EBITDA_BRIDGE.month : EBITDA_BRIDGE.ytd;
+  var lbl = (p==='month') ? 'May 2026' : 'YTD Jan–May 2026';
+  var rows = bridge.map(function(b){
+    var arrow=(b.type==='base'||b.type==='total')?'':b.value>=0?'▲ ':'▼ ';
+    return '  '+arrow+b.label+': '+(b.value>0?'+':'')+qaF(b.value)+'m';
+  }).join('\n');
+  return '<strong>EBITDA Bridge vs Last Year — '+lbl+'</strong>\n\n'+rows+'\n\nKey drivers: CM1 improvement offset by revenue decline, SGA increase and adverse mix.';
+}
+
+function qaSegRevRows(seg) {
+  var total = seg.rev_act.reduce(function(a,b){return a+b;},0);
+  return seg.labels.map(function(l,i){
+    var a=seg.rev_act[i],b=seg.rev_bu[i],ly=seg.rev_ly[i],v=qaPct(a,b);
+    return '  '+l.padEnd(20)+' '+qaF(a)+'m  |  vs BU: '+(v?qaSgn(v)+v+'%':'—')+'  |  vs LY: '+qaPm(a-ly)+'m';
+  }).join('\n')+'\n\n<strong>Total: NOK '+qaF(total)+'m</strong>';
+}
+
+function qaSegEbitdaRows(seg) {
+  return seg.labels.map(function(l,i){
+    var a=seg.ebitda_act[i],b=seg.ebitda_bu[i],r=seg.rev_act[i];
+    return '  '+l.padEnd(20)+' '+(a>=0?'+':'')+qaF(a)+'m  Margin: '+(a/r*100).toFixed(1)+'%  vs BU: '+qaPm(a-b)+'m';
+  }).join('\n')+'\n\n<strong>Total: NOK '+qaF(KPI.ebitda.act)+'m  (Margin: '+(KPI.ebitda.act/KPI.rev.act*100).toFixed(1)+'%)</strong>';
+}
+
+function qaSegBothRows(seg) {
+  var rTot=seg.rev_act.reduce(function(a,b){return a+b;},0);
+  var eTot=seg.ebitda_act.reduce(function(a,b){return a+b;},0);
+  return seg.labels.map(function(l,i){
+    var ra=seg.rev_act[i],rb=seg.rev_bu[i],ea=seg.ebitda_act[i];
+    return '  '+l.padEnd(20)+' Rev: '+qaF(ra)+'m (BU: '+qaF(rb)+'m)  |  EBITDA: '+(ea>=0?'+':'')+qaF(ea)+'m  Margin: '+(ea/ra*100).toFixed(1)+'%';
+  }).join('\n')+'\n\n<strong>Total:</strong> Rev '+qaF(rTot)+'m | EBITDA '+(eTot>=0?'+':'')+qaF(eTot)+'m | Margin '+(eTot/rTot*100).toFixed(1)+'%';
+}
+
+// ── Main answer function ──────────────────────────────────────────────────
+function qaAnswer(q) {
+  var ql = q.toLowerCase();
+  var pl = QA_PERIOD_LABELS[qaPeriod] || qaPeriod;
+
+  // ── REVENUE
+  if (/revenue|rev\b|sales|turnover/.test(ql)) {
+    if (/segment|company|companies|breakdown|split|lightpole|mast|smekab|vik|pmf/.test(ql)) {
+      if (qaPeriod==='ltm'||qaPeriod==='fy2025'||qaPeriod==='fy2024')
+        return '<em>Segment breakdown not available for '+pl+'. Showing YTD Jan–May 2026:</em>\n\n'+qaSegRevRows(SEGMENTS);
+      return '<strong>Revenue by Segment — '+pl+'</strong>\n\n'+qaSegRevRows(qaPeriod==='month'?SEGMENTS_M:SEGMENTS);
+    }
+    var d=qaRevData(), out='<strong>Revenue — '+pl+': NOK '+qaF(d.act)+'m</strong>\n';
+    if (d.bu)   { var v=qaPct(d.act,d.bu); out+='\nvs '+(d.buLbl||'Budget')+' ('+qaF(d.bu)+'m): '+qaSgn(v)+v+'%  ('+qaPm(d.act-d.bu)+'m)'; }
+    if (d.ly)   { var v=qaPct(d.act,d.ly); out+='\nvs '+d.lyLbl+' ('+qaF(d.ly)+'m): '+qaSgn(v)+v+'%  ('+qaPm(d.act-d.ly)+'m)'; }
+    if (d.note) out+='\n\n<em>'+d.note+'</em>';
+    return out;
+  }
+
+  // ── EBITDA / MARGIN / PROFIT
+  if (/ebitda|margin|profit/.test(ql)) {
+    if (/bridge|driver|variance|why|cause|reason|movement/.test(ql)) {
+      if (qaPeriod!=='ytd'&&qaPeriod!=='month')
+        return '<em>Bridge only available for Month and YTD. Showing YTD:</em>\n\n'+qaEbitdaBridgeBlock('ytd');
+      return qaEbitdaBridgeBlock(qaPeriod);
+    }
+    if (/segment|company|companies|breakdown|split|lightpole|mast|smekab|vik|pmf/.test(ql)) {
+      if (qaPeriod==='ltm'||qaPeriod==='fy2025'||qaPeriod==='fy2024')
+        return '<em>Segment EBITDA not available for '+pl+'. Showing YTD Jan–May 2026:</em>\n\n'+qaSegEbitdaRows(SEGMENTS);
+      return '<strong>EBITDA by Segment — '+pl+'</strong>\n\n'+qaSegEbitdaRows(qaPeriod==='month'?SEGMENTS_M:SEGMENTS);
+    }
+    var d=qaEbitdaData();
+    if (d.note&&d.act===null) return '<em>'+d.note+'</em>';
+    var mA=d.rAct?(d.act/d.rAct*100).toFixed(1):null;
+    var mBu=(d.bu&&d.rBu)?(d.bu/d.rBu*100).toFixed(1):null;
+    var mLy=(d.ly&&d.rLy)?(d.ly/d.rLy*100).toFixed(1):null;
+    var out='<strong>EBITDA excl. IFRS 16 — '+pl+': NOK '+qaF(d.act)+'m</strong>';
+    if (mA) out+='  (Margin: '+mA+'%)';
+    out+='\n';
+    if (d.bu) { var v=qaPct(d.act,d.bu); out+='\nvs '+(d.buLbl||'Budget')+' ('+qaF(d.bu)+'m): '+qaSgn(v)+v+'%  ('+qaPm(d.act-d.bu)+'m)'+(mBu?'  → Margin: '+mBu+'%':''); }
+    if (d.ly) { out+='\nvs '+(d.lyLbl||'LY')+' ('+qaF(d.ly)+'m): '+qaPm(d.act-d.ly)+'m'+(mLy?'  → Margin: '+mLy+'%':''); }
+    if (d.note) out+='\n\n<em>'+d.note+'</em>';
+    return out;
+  }
+
+  // ── SGA
+  if (/sga|sg&a|overhead|admin/.test(ql)) {
+    var d=qaSgaData();
+    if (d.note&&d.act===null) return '<em>'+d.note+'</em>';
+    var out='<strong>SGA Costs — '+pl+': NOK '+qaF(Math.abs(d.act))+'m</strong>\n';
+    if (d.bu) out+='\nvs Budget ('+qaF(Math.abs(d.bu))+'m): '+qaPm(d.act-d.bu)+'m '+(d.act<d.bu?'(over budget)':'(under budget)');
+    if (d.ly) out+='\nvs '+(d.lyLbl||'LY')+' ('+qaF(Math.abs(d.ly))+'m): '+qaPm(d.act-d.ly)+'m';
+    return out;
+  }
+
+  // ── CASH FLOW / OCF
+  if (/cash flow|ocf|operating cash|free cash/.test(ql)||(/cash/.test(ql)&&!/working capital|owc|opwc|receiv|payab|inventor|overdue/.test(ql))) {
+    if (qaPeriod==='month'||qaPeriod==='ltm'||qaPeriod==='fy2024')
+      return '<em>Monthly/LTM/FY 2024 OCF data not available. Showing YTD Jan–May 2026:</em>\n\n'+qaOcfBlock('ytd');
+    return qaOcfBlock(qaPeriod);
+  }
+
+  // ── WORKING CAPITAL / OPWC
+  if (/working capital|owc|opwc|receivable|payable|inventor|overdue/.test(ql)) {
+    var pre=(qaPeriod!=='ytd'&&qaPeriod!=='month')?'<em>Working capital detail only available for current period. Showing YTD May 2026:</em>\n\n':'';
+    var wv=KPI.owc, od=BA_OPWC.overdue[4], rec=BA_OPWC.opwcAct[4];
+    var rows=OWC_DATA.compLabels.slice(0,3).map(function(l,i){return '  '+l+': '+qaPm(OWC_DATA.compAct[i])+'m';}).join('\n');
+    var trend=BA_OPWC.opwcAct.map(function(v,i){return MONTHS5[i]+': '+qaF(v)+'m';}).join(' → ');
+    return pre+'<strong>Working Capital (OPWC) — May 2026</strong>\n\nNet OWC Movement YTD: '+qaPm(wv.act)+'m  (Budget: '+qaPm(wv.bu)+'m, LY: '+qaPm(wv.ly)+'m)\n\n'+rows+'\n\nOverdue receivables: '+qaF(od)+'m  ('+((od/rec)*100).toFixed(1)+'% of receivables)\nOPWC balance trend: '+trend;
+  }
+
+  // ── CAPEX
+  if (/capex|capital expenditure|invest/.test(ql)) {
+    if (qaPeriod==='month'||qaPeriod==='ltm'||qaPeriod==='fy2024')
+      return '<em>Capex breakdown not available for '+pl+'. Showing YTD Jan–May 2026:</em>\n\n'+qaCapexBlock('ytd');
+    return qaCapexBlock(qaPeriod);
+  }
+
+  // ── HSE
+  if (/hse|health|safety|lti|lost.?time|sick|illness|hours worked|ltifr/.test(ql)) {
+    var ltiTotal=BA_HSE.ltiMonthly.reduce(function(a,b){return a+b;},0);
+    var hwTotal=BA_HSE.hwValues.reduce(function(a,b){return a+b;},0);
+    var slAvg=(BA_HSE.slMonthly.reduce(function(a,b){return a+b;},0)/BA_HSE.slMonthly.length).toFixed(1);
+    var ltifr=ltiTotal>0?((ltiTotal/hwTotal)*1e6).toFixed(1):'0.0';
+    if (qaPeriod==='month')
+      return '<strong>HSE — May 2026</strong>\n\nLTI in May: '+BA_HSE.ltiMonthly[4]+' (Target: 0)\nSick Leave: '+BA_HSE.slMonthly[4]+'%  (Budget: '+BA_HSE.slBUMonthly[4]+'%)\nHours Worked: '+(BA_HSE.hwValues[4]/1000).toFixed(0)+'k';
+    var pre=(qaPeriod!=='ytd')?'<em>Full HSE breakdown only available for YTD. Showing YTD Jan–May 2026:</em>\n\n':'';
+    return pre+'<strong>HSE — YTD Jan–May 2026</strong>\n\nLTI: '+ltiTotal+' (Target: 0)\nLTI by month: '+BA_HSE.ltiMonthly.map(function(v,i){return MONTHS5[i]+': '+v;}).join(' | ')+'\n\nSick Leave May: '+BA_HSE.slMonthly[4]+'%  (Budget: '+BA_HSE.slBUMonthly[4]+'%)\nSick Leave YTD avg: '+slAvg+'%\nHours Worked YTD: '+(hwTotal/1000).toFixed(0)+'k\nLTIFR: '+ltifr+' per million hours';
+  }
+
+  // ── ORDER BOOK
+  if (/order|backlog|intake|book.?to.?bill|pipeline|contract/.test(ql)) {
+    var stock=BA_ORDER.stock[4];
+    var intakeTotal=BA_ORDER.intake.reduce(function(a,b){return a+b;},0);
+    var b2b=(BA_ORDER.intake[4]/REV.m2026a[4]).toFixed(2);
+    var months=(stock/(KPI.rev.act/5)).toFixed(1);
+    var pre=(qaPeriod!=='ytd'&&qaPeriod!=='month')?'<em>Order book available as May 2026 snapshot only.</em>\n\n':'';
+    var coRows=BA_ORDER.coLabels.map(function(l,i){return '  '+l.padEnd(18)+' '+qaF(BA_ORDER.coYtdAct[i])+'m  (BU: '+qaF(BA_ORDER.coYtdBU[i])+'m)';}).join('\n');
+    return pre+'<strong>Order Book — May 2026 Snapshot</strong>\n\nOrder Backlog: NOK '+qaF(stock)+'m  (~'+months+' months coverage)\nMay Book-to-Bill: '+b2b+'×  '+(parseFloat(b2b)>=1?'(intake exceeds billings ✓)':'(intake below billings)')+'\nYTD Intake total: NOK '+qaF(intakeTotal)+'m\n\n<strong>YTD Intake by company:</strong>\n'+coRows+'\n\nBacklog trend: '+BA_ORDER.stock.map(function(v,i){return MONTHS5[i]+': '+qaF(v)+'m';}).join(' → ');
+  }
+
+  // ── SEGMENTS
+  if (/segment|company|companies|lightpole|mast|smekab|vik|pmf/.test(ql)) {
+    if (qaPeriod==='ltm'||qaPeriod==='fy2025'||qaPeriod==='fy2024')
+      return '<em>Segment data not available for '+pl+'. Showing YTD Jan–May 2026:</em>\n\n'+qaSegBothRows(SEGMENTS);
+    return '<strong>Segment Performance — '+pl+'</strong>\n\n'+qaSegBothRows(qaPeriod==='month'?SEGMENTS_M:SEGMENTS);
+  }
+
+  // ── SUMMARY
+  if (/summary|overview|highlights|how are we|performance|results|headline/.test(ql)) {
+    var rd=qaRevData(), ed=qaEbitdaData();
+    var eM=ed.rAct?(ed.act/ed.rAct*100).toFixed(1):null;
+    var rv=qaPct(rd.act,rd.bu), ev=qaPct(ed.act,ed.bu);
+    var ltiTotal=BA_HSE.ltiMonthly.reduce(function(a,b){return a+b;},0);
+    var out='<strong>BA Infrastructure — '+pl+' Headlines</strong>\n\n';
+    out+='Revenue: NOK '+qaF(rd.act)+'m'+(rv?' | '+qaSgn(rv)+rv+'% vs Budget':'')+'\n';
+    out+='EBITDA excl. IFRS 16: NOK '+qaF(ed.act)+'m'+(eM?' ('+eM+'% margin)':'')+(ev?' | '+qaSgn(ev)+ev+'% vs Budget':'')+'\n';
+    if (qaPeriod==='ytd'||qaPeriod==='month') {
+      out+='Cash Flow (OCF): NOK '+qaPm(KPI.ocf.act)+'m  (YTD)\n';
+      out+='HSE: '+ltiTotal+' LTI YTD (target: 0)\n';
+      out+='Order Backlog: NOK '+qaF(BA_ORDER.stock[4])+'m (May 2026)';
+    }
+    return out;
+  }
+
+  // ── HELP
+  if (/help|what can|what topic|what question|guide/.test(ql)) {
+    return '<strong>Available topics:</strong>\n\n<strong>Revenue</strong> — overall + by segment\n<strong>EBITDA &amp; margin</strong> — overall + by segment + bridge/drivers\n<strong>Cash flow (OCF)</strong> — YTD &amp; FY 2025\n<strong>Working capital (OPWC)</strong> — receivables, payables, overdue\n<strong>Capex</strong> — vs budget\n<strong>SGA / Overhead</strong>\n<strong>Segments</strong> — all 5 companies\n<strong>HSE</strong> — LTI, sick leave, hours worked\n<strong>Order book</strong> — backlog, intake, book-to-bill\n<strong>Summary</strong> — headline results\n\nUse the <strong>Period</strong> buttons above to switch between Month / YTD / LTM / FY 2025 / FY 2024.';
+  }
+
+  // ── FALLBACK
+  return 'I didn\'t recognise that. Try: <strong>revenue</strong>, <strong>EBITDA</strong>, <strong>margin</strong>, <strong>cash flow</strong>, <strong>working capital</strong>, <strong>capex</strong>, <strong>HSE</strong>, <strong>order book</strong>, or <strong>segments</strong>. Type <em>help</em> for all topics.';
+}
+
+function qaCapexBlock(p) {
+  var k=KPI.capex;
+  if (p==='fy2025') return '<strong>Capex — FY 2025: NOK '+qaF(Math.abs(k.fy25))+'m</strong>';
+  return '<strong>YTD Capex (Jan–May 2026): NOK '+qaF(Math.abs(k.act))+'m</strong>\n\nvs Budget ('+qaF(Math.abs(k.bu))+'m): '+qaPm(k.act-k.bu)+'m '+(Math.abs(k.act)<=Math.abs(k.bu)?'(under budget)':'(over budget)')+'\nvs LY ('+qaF(Math.abs(k.ly))+'m): '+qaPm(k.act-k.ly)+'m';
+}
+
+// ── P&L VARIANCE TABLE DRILLDOWN ─────────────────────────────────────────────
+function showVarDrilldown(key, label, mAct, mBu, ytdAct, ytdBu, lyYtd, fy25) {
+  var modal = document.getElementById('var-drilldown-modal');
+  var MO5 = ['Jan','Feb','Mar','Apr','May'];
+  var title = label, subtitle = '', kpis = [], note = '', tbl = '';
+
+  var f  = function(v){return v!=null?v.toFixed(1):'--';};
+  var fd = function(v){return (v>=0?'+':'')+v.toFixed(1);};
+  var fp = function(v,base){if(!base||base===0)return '--'; var p=v/Math.abs(base)*100; return (p>=0?'+':'')+p.toFixed(1)+'%';};
+  var gc = function(v,neg){return neg?(v<=0?'#34513F':'#C05820'):(v>=0?'#34513F':'#C05820');};
+  var s5 = function(arr){return arr.reduce(function(a,b){return a+b;},0);};
+
+  var TS  = 'width:100%;border-collapse:collapse;font-size:12px;';
+  var TH  = 'padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6B6B5A;border-bottom:2px solid #ccc;text-align:right;white-space:nowrap;';
+  var THL = 'padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6B6B5A;border-bottom:2px solid #ccc;text-align:left;';
+  var TD  = 'padding:7px 12px;border-bottom:1px solid #e8e8e0;text-align:right;';
+  var TDL = 'padding:7px 12px;border-bottom:1px solid #e8e8e0;text-align:left;font-weight:600;';
+
+  var hdr6 = MO5.concat(['YTD']).map(function(m){return '<th style="'+TH+(m==='YTD'?'border-left:1px solid #ddd;':'')+'">'+m+'</th>';}).join('');
+
+  var valRow = function(rlbl,data,bold,muted){
+    return '<tr><td style="'+TDL+(bold?'font-weight:800;':'')+(muted?'color:#6B6B5A;font-weight:400;':'')+'">'+rlbl+'</td>'
+      +data.map(function(v){return '<td style="'+TD+(bold?'font-weight:700;':'')+(muted?'color:#6B6B5A;':'')+'">'+f(v)+'</td>';}).join('')+'</tr>';
+  };
+  var deltaRow = function(rlbl,aArr,bArr,neg){
+    return '<tr style="background:rgba(0,0,0,0.025);"><td style="'+TDL+'color:#6B6B5A;font-size:11px;font-weight:400;">'+rlbl+'</td>'
+      +aArr.map(function(v,i){var d=v-bArr[i];return '<td style="'+TD+'color:'+gc(d,neg)+';">'+fd(d)+'</td>';}).join('')+'</tr>';
+  };
+  var pctRow = function(rlbl,aArr,bArr,neg){
+    return '<tr style="background:rgba(0,0,0,0.025);"><td style="'+TDL+'color:#6B6B5A;font-size:11px;font-weight:400;">'+rlbl+'</td>'
+      +aArr.map(function(v,i){var d=v-bArr[i];return '<td style="'+TD+'color:'+gc(d,neg)+';">'+fp(d,Math.abs(bArr[i]))+'</td>';}).join('')+'</tr>';
+  };
+  var vrow6 = function(lbl,arr,ytd,bold,muted,italic){
+    var sty = TDL+(bold?'font-weight:800;':'')+(muted?'color:#6B6B5A;font-weight:400;':'')+(italic?'font-style:italic;':'');
+    var csty = TD+(bold?'font-weight:700;':'')+(muted?'color:#6B6B5A;':'')+(italic?'font-style:italic;':'');
+    return '<tr><td style="'+sty+'">'+lbl+'</td>'
+      +arr.map(function(v){return '<td style="'+csty+'">'+f(v)+'</td>';}).join('')
+      +'<td style="'+csty+'border-left:1px solid #ddd;">'+f(ytd)+'</td></tr>';
+  };
+  var drow6 = function(lbl,aArr,bArr,neg){
+    var ytdD = s5(aArr)-s5(bArr);
+    return '<tr style="background:rgba(0,0,0,0.025);"><td style="'+TDL+'color:#6B6B5A;font-size:11px;font-weight:400;">'+lbl+'</td>'
+      +aArr.map(function(v,i){var d=v-bArr[i];return '<td style="'+TD+'font-size:11px;color:'+gc(d,neg)+';">'+fd(d)+'</td>';}).join('')
+      +'<td style="'+TD+'font-size:11px;border-left:1px solid #ddd;color:'+gc(ytdD,neg)+';">'+fd(ytdD)+'</td></tr>';
+  };
+  var mrow6 = function(lbl,cmArr,revArr,muted){
+    var ytdMrg = s5(revArr)>0?(s5(cmArr)/s5(revArr)*100):0;
+    return '<tr><td style="'+TDL+'font-style:italic;font-size:11px;'+(muted?'color:#6B6B5A;':'')+'font-weight:400;">'+lbl+'</td>'
+      +cmArr.map(function(v,j){return '<td style="'+TD+'font-size:11px;font-style:italic;'+(muted?'color:#6B6B5A;':'')+'">'+( revArr[j]>0?(v/revArr[j]*100).toFixed(1)+'%':'--')+'</td>';}).join('')
+      +'<td style="'+TD+'font-size:11px;font-style:italic;border-left:1px solid #ddd;'+(muted?'color:#6B6B5A;':'')+'">'+ytdMrg.toFixed(1)+'%</td></tr>';
+  };
+  var seprow6 = function(lbl){
+    return '<tr style="background:rgba(33,36,39,0.06);"><td style="'+TDL+'font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#6B6B5A;padding:5px 12px;" colspan="7">'+lbl+'</td></tr>';
+  };
+
+  if (key === 'rev') {
+    var act5=REV.m2026a.slice(0,5), bu5=REV.m2026bu.slice(0,5), ly5=REV.m2025.slice(0,5);
+    var ytdA=act5.reduce(function(a,b){return a+(b||0);},0), ytdB=bu5.reduce(function(a,b){return a+b;},0);
+    subtitle = 'Monthly detail Jan-May 2026 | NOK millions';
+    note = 'Revenue vs Budget and Last Year by month. Higher is favourable.';
+    kpis = [{l:'May 2026',v:f(act5[4])+'m',c:'var(--text)'},{l:'YTD Actual',v:f(ytdA)+'m',c:'var(--text)'},{l:'YTD vs Budget',v:fd(ytdA-ytdB)+'m',c:gc(ytdA-ytdB,false)}];
+    var hdr=MO5.map(function(m){return '<th style="'+TH+'">'+m+'</th>';}).join('');
+    tbl = '<table style="'+TS+'"><thead><tr><th style="'+THL+'">NOK millions</th>'+hdr+'</tr></thead><tbody>'
+      +valRow('Actual',act5,true)+valRow('Budget',bu5,false,true)+valRow('Last Year',ly5,false,true)
+      +deltaRow('vs Budget',act5,bu5,false)+pctRow('vs Budget %',act5,bu5,false)
+      +deltaRow('vs Last Year',act5,ly5,false)+'</tbody></table>';
+
+  } else if (key === 'ebitda') {
+    var act5=EBITDA.m2026a.slice(0,5), bu5=EBITDA.m2026bu.slice(0,5), ly5=EBITDA.m2025.slice(0,5);
+    var rev5=REV.m2026a.slice(0,5), revBU5=REV.m2026bu.slice(0,5), revLY5=REV.m2025.slice(0,5);
+    var mrgAct=act5.map(function(v,i){return rev5[i]>0?v/rev5[i]*100:0;});
+    var mrgBU =bu5.map(function(v,i){return revBU5[i]>0?v/revBU5[i]*100:0;});
+    var mrgLY =ly5.map(function(v,i){return revLY5[i]>0?v/revLY5[i]*100:0;});
+    var ytdA=act5.reduce(function(a,b){return a+(b||0);},0), ytdB=bu5.reduce(function(a,b){return a+b;},0);
+    subtitle = 'Monthly detail Jan-May 2026 | NOK millions';
+    note = 'EBITDA excl. IFRS 16. Margin % shown below each row. Underperformance reflects revenue shortfall not fully offset by cost savings.';
+    kpis = [{l:'May 2026',v:f(act5[4])+'m',c:'var(--text)'},{l:'YTD Actual',v:f(ytdA)+'m',c:'var(--text)'},{l:'YTD vs Budget',v:fd(ytdA-ytdB)+'m',c:gc(ytdA-ytdB,false)}];
+    var mrgValRow = function(data,muted){
+      return '<tr><td style="'+TDL+'font-weight:400;font-style:italic;font-size:11px;'+(muted?'color:#6B6B5A;':'')+'">  Margin %</td>'
+        +data.map(function(v){return '<td style="'+TD+'font-size:11px;font-style:italic;'+(muted?'color:#6B6B5A;':'')+'">'+v.toFixed(1)+'%</td>';}).join('')+'</tr>';
+    };
+    var mrgDeltaRow = function(aArr,bArr){
+      return '<tr style="background:rgba(0,0,0,0.025);"><td style="'+TDL+'color:#6B6B5A;font-size:11px;font-weight:400;font-style:italic;">  Margin pp vs BU</td>'
+        +aArr.map(function(v,i){var d=v-bArr[i];return '<td style="'+TD+'font-size:11px;font-style:italic;color:'+gc(d,false)+';"><span>'+(d>=0?'+':'')+d.toFixed(1)+' pp</span></td>';}).join('')+'</tr>';
+    };
+    var hdr=MO5.map(function(m){return '<th style="'+TH+'">'+m+'</th>';}).join('');
+    tbl = '<table style="'+TS+'"><thead><tr><th style="'+THL+'">NOK millions</th>'+hdr+'</tr></thead><tbody>'
+      +valRow('Actual',act5,true)+mrgValRow(mrgAct,false)
+      +valRow('Budget',bu5,false,true)+mrgValRow(mrgBU,true)
+      +valRow('Last Year',ly5,false,true)+mrgValRow(mrgLY,true)
+      +deltaRow('vs Budget',act5,bu5,false)+mrgDeltaRow(mrgAct,mrgBU)
+      +'</tbody></table>';
+
+  } else if (key === 'sga') {
+    var act5=SGA.m2026a.slice(0,5), bu5=SGA.m2026bu.slice(0,5), ly5=SGA.m2025.slice(0,5);
+    var ytdA=act5.reduce(function(a,b){return a+(b||0);},0), ytdB=bu5.reduce(function(a,b){return a+b;},0);
+    subtitle = 'Monthly detail Jan-May 2026 | NOK millions';
+    note = 'SGA = Selling, General & Administrative costs (negative values). Less negative vs Budget means lower spend and is favourable.';
+    kpis = [{l:'May 2026',v:f(act5[4])+'m',c:'var(--text)'},{l:'YTD Actual',v:f(ytdA)+'m',c:'var(--text)'},{l:'YTD vs Budget',v:fd(ytdA-ytdB)+'m',c:gc(ytdA-ytdB,true)}];
+    var hdr=MO5.map(function(m){return '<th style="'+TH+'">'+m+'</th>';}).join('');
+    tbl = '<table style="'+TS+'"><thead><tr><th style="'+THL+'">NOK millions</th>'+hdr+'</tr></thead><tbody>'
+      +valRow('Actual',act5,true)+valRow('Budget',bu5,false,true)+valRow('Last Year',ly5,false,true)
+      +deltaRow('vs Budget',act5,bu5,true)+pctRow('vs Budget %',act5,bu5,true)
+      +deltaRow('vs Last Year',act5,ly5,true)+'</tbody></table>';
+
+  } else if (key === 'cogs') {
+    subtitle = 'COGS component breakdown Jan-May 2026 | NOK millions';
+    note = 'Direct cost components. Less negative vs Budget is favourable (lower costs).';
+    var cogActM = COGS_DETAIL.matAct.map(function(v,i){return v+COGS_DETAIL.dlabAct[i]+COGS_DETAIL.subconAct[i]+COGS_DETAIL.otherAct[i];});
+    var cogBUM  = COGS_DETAIL.matBU.map(function(v,i){return v+COGS_DETAIL.dlabBU[i]+COGS_DETAIL.subconBU[i]+COGS_DETAIL.otherBU[i];});
+    var cogLYM  = COGS_DETAIL.matLY.map(function(v,i){return v+COGS_DETAIL.dlabLY[i]+COGS_DETAIL.subconLY[i]+COGS_DETAIL.otherLY[i];});
+    var ytdCogA = s5(cogActM), ytdCogB = s5(cogBUM);
+    kpis = [
+      {l:'May 2026',v:f(cogActM[4])+'m',c:'var(--text)'},
+      {l:'YTD Actual',v:f(ytdCogA)+'m',c:'var(--text)'},
+      {l:'YTD vs Budget',v:fd(ytdCogA-ytdCogB)+'m',c:gc(ytdCogA-ytdCogB,true)}
+    ];
+    tbl = '<table style="'+TS+'"><thead><tr><th style="'+THL+'">NOK millions</th>'+hdr6+'</tr></thead><tbody>'
+      +vrow6('  Direct Materials',COGS_DETAIL.matAct,s5(COGS_DETAIL.matAct),false,true,true)
+      +vrow6('  Direct Labour',COGS_DETAIL.dlabAct,s5(COGS_DETAIL.dlabAct),false,true,true)
+      +vrow6('  Subcontractors',COGS_DETAIL.subconAct,s5(COGS_DETAIL.subconAct),false,true,true)
+      +vrow6('  Other Direct Costs',COGS_DETAIL.otherAct,s5(COGS_DETAIL.otherAct),false,true,true)
+      +vrow6('Total COGS (Actual)',cogActM,ytdCogA,true)
+      +vrow6('Total COGS (Budget)',cogBUM,ytdCogB,false,true)
+      +drow6('vs Budget',cogActM,cogBUM,true)
+      +vrow6('Last Year',cogLYM,s5(cogLYM),false,true)
+      +'</tbody></table>';
+
+  } else if (key === 'cm1') {
+    subtitle = 'Revenue to Contribution Margin I — Jan-May 2026 | NOK millions';
+    note = 'Shows how Revenue flows through direct costs to reach CM I. Margin % shown in italics below each row.';
+    var rev5=REV.m2026a.slice(0,5), revBU5=REV.m2026bu.slice(0,5), revLY5=REV.m2025.slice(0,5);
+    var cogActM = COGS_DETAIL.matAct.map(function(v,i){return v+COGS_DETAIL.dlabAct[i]+COGS_DETAIL.subconAct[i]+COGS_DETAIL.otherAct[i];});
+    var cogBUM  = COGS_DETAIL.matBU.map(function(v,i){return v+COGS_DETAIL.dlabBU[i]+COGS_DETAIL.subconBU[i]+COGS_DETAIL.otherBU[i];});
+    var cogLYM  = COGS_DETAIL.matLY.map(function(v,i){return v+COGS_DETAIL.dlabLY[i]+COGS_DETAIL.subconLY[i]+COGS_DETAIL.otherLY[i];});
+    var cm1ActM = rev5.map(function(v,i){return v+cogActM[i];});
+    var cm1BUM  = revBU5.map(function(v,i){return v+cogBUM[i];});
+    var cm1LYM  = revLY5.map(function(v,i){return v+cogLYM[i];});
+    var ytdRevA=s5(rev5), ytdRevB=s5(revBU5), ytdCm1A=s5(cm1ActM), ytdCm1B=s5(cm1BUM);
+    kpis = [
+      {l:'CM I May 2026',v:f(cm1ActM[4])+'m',c:'var(--text)'},
+      {l:'YTD CM I',v:f(ytdCm1A)+'m',c:'var(--text)'},
+      {l:'CM I Margin YTD',v:(ytdCm1A/ytdRevA*100).toFixed(1)+'%',c:gc(ytdCm1A/ytdRevA-ytdCm1B/ytdRevB,false)}
+    ];
+    tbl = '<table style="'+TS+'"><thead><tr><th style="'+THL+'">NOK millions</th>'+hdr6+'</tr></thead><tbody>'
+      +seprow6('Revenue')
+      +vrow6('Actual',rev5,ytdRevA,true)+vrow6('Budget',revBU5,ytdRevB,false,true)
+      +drow6('vs Budget',rev5,revBU5,false)
+      +seprow6('COGS Components (Actual)')
+      +vrow6('  Direct Materials',COGS_DETAIL.matAct,s5(COGS_DETAIL.matAct),false,true,true)
+      +vrow6('  Direct Labour',COGS_DETAIL.dlabAct,s5(COGS_DETAIL.dlabAct),false,true,true)
+      +vrow6('  Subcontractors',COGS_DETAIL.subconAct,s5(COGS_DETAIL.subconAct),false,true,true)
+      +vrow6('  Other Direct Costs',COGS_DETAIL.otherAct,s5(COGS_DETAIL.otherAct),false,true,true)
+      +vrow6('Total COGS (Actual)',cogActM,s5(cogActM),true)
+      +drow6('vs Budget',cogActM,cogBUM,true)
+      +seprow6('Contribution Margin I')
+      +vrow6('CM I (Actual)',cm1ActM,ytdCm1A,true)
+      +mrow6('  CM I Margin %',cm1ActM,rev5,false)
+      +vrow6('CM I (Budget)',cm1BUM,ytdCm1B,false,true)
+      +mrow6('  Budget Margin %',cm1BUM,revBU5,true)
+      +drow6('vs Budget',cm1ActM,cm1BUM,false)
+      +vrow6('Last Year CM I',cm1LYM,s5(cm1LYM),false,true)
+      +'</tbody></table>';
+
+  } else if (key === 'il') {
+    subtitle = 'Indirect Labour & Overhead breakdown Jan-May 2026 | NOK millions';
+    note = 'Indirect cost components. Less negative vs Budget is favourable. YTD overspend of NOK 6.0m vs Budget.';
+    var ilActM = IL_DETAIL.pmAct.map(function(v,i){return v+IL_DETAIL.itechAct[i]+IL_DETAIL.adminAct[i]+IL_DETAIL.ovhdAct[i];});
+    var ilBUM  = IL_DETAIL.pmBU.map(function(v,i){return v+IL_DETAIL.itechBU[i]+IL_DETAIL.adminBU[i]+IL_DETAIL.ovhdBU[i];});
+    var ilLYM  = IL_DETAIL.pmLY.map(function(v,i){return v+IL_DETAIL.itechLY[i]+IL_DETAIL.adminLY[i]+IL_DETAIL.ovhdLY[i];});
+    var ytdIlA=s5(ilActM), ytdIlB=s5(ilBUM);
+    kpis = [
+      {l:'May 2026',v:f(ilActM[4])+'m',c:'var(--text)'},
+      {l:'YTD Actual',v:f(ytdIlA)+'m',c:'var(--text)'},
+      {l:'YTD vs Budget',v:fd(ytdIlA-ytdIlB)+'m',c:gc(ytdIlA-ytdIlB,true)}
+    ];
+    tbl = '<table style="'+TS+'"><thead><tr><th style="'+THL+'">NOK millions</th>'+hdr6+'</tr></thead><tbody>'
+      +vrow6('  Project Mgmt & Supervision',IL_DETAIL.pmAct,s5(IL_DETAIL.pmAct),false,true,true)
+      +vrow6('  Technical Support',IL_DETAIL.itechAct,s5(IL_DETAIL.itechAct),false,true,true)
+      +vrow6('  Administrative & Support',IL_DETAIL.adminAct,s5(IL_DETAIL.adminAct),false,true,true)
+      +vrow6('  Overhead Allocation',IL_DETAIL.ovhdAct,s5(IL_DETAIL.ovhdAct),false,true,true)
+      +vrow6('Total IL & Overhead (Actual)',ilActM,ytdIlA,true)
+      +vrow6('Total IL & Overhead (Budget)',ilBUM,ytdIlB,false,true)
+      +drow6('vs Budget',ilActM,ilBUM,true)
+      +vrow6('Last Year',ilLYM,s5(ilLYM),false,true)
+      +'</tbody></table>';
+
+  } else if (key === 'opwc') {
+    subtitle = 'Working Capital components — May 2026 position | NOK millions';
+    note = 'OPWC = AR + Inventories + Unbilled Revenue - Trade Payables. Higher OPWC means more cash tied up (unfavourable). Higher AP = more supplier funding = lower OPWC (favourable).';
+    var o = BA_OPWC, mi = 4;
+    kpis = [
+      {l:'Total OPWC May 26',v:f(o.opwcAct[mi])+'m',c:'var(--text)'},
+      {l:'vs Budget',v:fd(o.opwcAct[mi]-o.opwcBU[mi])+'m',c:gc(o.opwcAct[mi]-o.opwcBU[mi],true)},
+      {l:'vs Last Year',v:fd(o.opwcAct[mi]-o.opwcLY[mi])+'m',c:gc(o.opwcAct[mi]-o.opwcLY[mi],true)}
+    ];
+    var crow = function(lbl,ly,bu,act,neg,bold){
+      var dBU=act-bu, dLY=act-ly;
+      return '<tr>'
+        +'<td style="'+TDL+(bold?'font-weight:800;':'')+'">'+lbl+'</td>'
+        +'<td style="'+TD+(bold?'font-weight:700;':'')+'color:#6B6B5A;">'+f(ly)+'</td>'
+        +'<td style="'+TD+(bold?'font-weight:700;':'')+'color:#6B6B5A;">'+f(bu)+'</td>'
+        +'<td style="'+TD+(bold?'font-weight:700;':'')+'">'+f(act)+'</td>'
+        +'<td style="'+TD+'color:'+gc(dBU,neg)+';font-weight:600;">'+(dBU>=0?'+':'')+dBU.toFixed(1)+'</td>'
+        +'<td style="'+TD+'color:'+gc(dLY,neg)+';font-weight:600;">'+(dLY>=0?'+':'')+dLY.toFixed(1)+'</td>'
+        +'</tr>';
+    };
+    tbl = '<table style="'+TS+'"><thead><tr>'
+      +'<th style="'+THL+'">NOK millions</th>'
+      +'<th style="'+TH+'">LY (May 25)</th>'
+      +'<th style="'+TH+'">Budget</th>'
+      +'<th style="'+TH+'">Actual (May 26)</th>'
+      +'<th style="'+TH+'">vs Budget</th>'
+      +'<th style="'+TH+'">vs LY</th>'
+      +'</tr></thead><tbody>'
+      +crow('Trade Receivables (AR)',o.arLY[mi],o.arBU[mi],o.arAct[mi],true)
+      +crow('Inventories',o.invLY[mi],o.invBU[mi],o.invAct[mi],true)
+      +crow('Unbilled Revenue',o.unbilledLY[mi],o.unbilledBU[mi],o.unbilledAct[mi],true)
+      +crow('Trade Payables (AP)',o.apLY[mi],o.apBU[mi],o.apAct[mi],false)
+      +'<tr><td colspan="6" style="padding:2px;border-bottom:2px solid #bbb;"></td></tr>'
+      +crow('Total OPWC',o.opwcLY[mi],o.opwcBU[mi],o.opwcAct[mi],true,true)
+      +'<tr><td style="'+TDL+'color:#6B6B5A;font-weight:400;font-style:italic;font-size:11px;">  of which: Overdue AR</td>'
+      +'<td style="'+TD+'color:#6B6B5A;font-style:italic;font-size:11px;">--</td>'
+      +'<td style="'+TD+'color:#6B6B5A;font-style:italic;font-size:11px;">--</td>'
+      +'<td style="'+TD+'color:#C05820;font-style:italic;font-size:11px;">'+f(o.overdue[mi])+'</td>'
+      +'<td style="'+TD+'color:#6B6B5A;font-style:italic;font-size:11px;">--</td>'
+      +'<td style="'+TD+'color:#C05820;font-style:italic;font-size:11px;">+'+f(o.overdue[mi]-o.overdue[0])+'</td>'
+      +'</tr></tbody></table>';
+
+  } else {
+    subtitle = 'Month (May 26) and YTD (Jan-May 26) | NOK millions';
+    var mA=mAct!=null?mAct:0, mB=mBu!=null?mBu:0;
+    var yA=ytdAct!=null?ytdAct:0, yB=ytdBu!=null?ytdBu:0;
+    note = 'Month and YTD vs Budget. For monthly trend detail, click Revenue or EBITDA rows.';
+    kpis = [
+      {l:'Month vs Budget',v:fd(mA-mB)+'m',c:gc(mA-mB,false)},
+      {l:'YTD vs Budget',v:fd(yA-yB)+'m',c:gc(yA-yB,false)},
+      {l:'LY YTD',v:lyYtd!=null?f(lyYtd)+'m':'--',c:'#6B6B5A'}
+    ];
+    var cols=['Month (May 26)','YTD (Jan-May 26)'];
+    if(lyYtd!=null) cols.push('LY YTD');
+    if(fy25!=null) cols.push('FY 2025');
+    var hdr2=cols.map(function(c){return '<th style="'+TH+'">'+c+'</th>';}).join('');
+    var actVals=[mA,yA]; if(lyYtd!=null) actVals.push(lyYtd); if(fy25!=null) actVals.push(fy25);
+    var buVals=[mB,yB];  if(lyYtd!=null) buVals.push(null);   if(fy25!=null) buVals.push(null);
+    var actRow='<tr><td style="'+TDL+'font-weight:800;">Actual</td>'
+      +actVals.map(function(v){return '<td style="'+TD+'font-weight:700;">'+(v!=null?f(v):'--')+'</td>';}).join('')+'</tr>';
+    var buRow='<tr><td style="'+TDL+'color:#6B6B5A;font-weight:400;">Budget</td>'
+      +buVals.map(function(v){return '<td style="'+TD+'color:#6B6B5A;">'+(v!=null?f(v):'--')+'</td>';}).join('')+'</tr>';
+    var varRow='<tr style="background:rgba(0,0,0,0.025);"><td style="'+TDL+'color:#6B6B5A;font-size:11px;font-weight:400;">vs Budget</td>'
+      +[mA-mB,yA-yB].map(function(d){return '<td style="'+TD+'color:'+gc(d,false)+';">'+fd(d)+'</td>';}).join('')
+      +(lyYtd!=null?'<td style="'+TD+'color:#6B6B5A;">--</td>':'')
+      +(fy25!=null?'<td style="'+TD+'color:#6B6B5A;">--</td>':'')+'</tr>';
+    var pRow='<tr style="background:rgba(0,0,0,0.025);"><td style="'+TDL+'color:#6B6B5A;font-size:11px;font-weight:400;">vs Budget %</td>'
+      +[[mA-mB,mB],[yA-yB,yB]].map(function(p){return '<td style="'+TD+'color:'+gc(p[0],false)+';">'+fp(p[0],Math.abs(p[1]))+'</td>';}).join('')
+      +(lyYtd!=null?'<td style="'+TD+'color:#6B6B5A;">--</td>':'')
+      +(fy25!=null?'<td style="'+TD+'color:#6B6B5A;">--</td>':'')+'</tr>';
+    tbl='<table style="'+TS+'"><thead><tr><th style="'+THL+'">NOK millions</th>'+hdr2+'</tr></thead><tbody>'
+      +actRow+buRow+varRow+pRow+'</tbody></table>';
+  }
+
+  document.getElementById('vdm-title').textContent = title;
+  document.getElementById('vdm-subtitle').textContent = subtitle;
+  document.getElementById('vdm-note').textContent = note;
+  document.getElementById('vdm-kpis').innerHTML = kpis.map(function(k){
+    return '<div style="background:#F4F4E1;border-radius:8px;padding:12px 14px;"><div style="font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#6B6B5A;margin-bottom:4px;">'+k.l+'</div><div style="font-size:20px;font-weight:800;color:'+k.c+';">'+k.v+'</div></div>';
+  }).join('');
+  document.getElementById('vdm-table').innerHTML = tbl;
+  modal.style.display = 'block';
+}
+</script>
+
+<!-- P&L Variance Table Drilldown Modal -->
+<div id="var-drilldown-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div style="background:var(--warm-white,#FEFEF4);margin:40px auto 60px;max-width:780px;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,0.35);overflow:hidden;" onclick="event.stopPropagation()">
+    <div style="background:#212427;color:#FEFEF4;padding:16px 22px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">
+      <div>
+        <div id="vdm-title" style="font-size:16px;font-weight:800;letter-spacing:-.2px;"></div>
+        <div id="vdm-subtitle" style="font-size:11px;opacity:.6;margin-top:3px;"></div>
+      </div>
+      <button onclick="document.getElementById('var-drilldown-modal').style.display='none'" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:#FEFEF4;padding:7px 16px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.3px;flex-shrink:0;">✕  Close</button>
+    </div>
+    <div style="padding:22px 24px;">
+      <div id="vdm-kpis" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;"></div>
+      <div id="vdm-table" style="margin-bottom:4px;overflow-x:auto;"></div>
+      <div id="vdm-note" style="font-size:11px;color:var(--muted,#6B6B5A);margin-top:14px;padding:10px 14px;background:#F4F4E1;border-radius:6px;border-left:3px solid #34513F;line-height:1.55;"></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
